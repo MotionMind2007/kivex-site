@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="bn" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Kivex — Open Source Icon Library</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css"/>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap');
+    
+    :root {
+      --indigo: 234 179 8;
+    }
+    
+    .glass {
+      background: rgba(15, 23, 42, 0.75);
+      backdrop-filter: blur(20px);
+    }
+    
+    .icon-glow {
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    
+    .icon-glow:hover {
+      transform: scale(1.15) rotate(8deg);
+      filter: brightness(1.3) drop-shadow(0 0 25px rgb(129 140 248));
+    }
+    
+    .hero-bg {
+      background: radial-gradient(circle at 50% 30%, rgba(129, 140, 248, 0.15) 0%, transparent 70%);
+    }
+    
+    .grid-bg {
+      background-image: 
+        linear-gradient(to right, #1e2937 1px, transparent 1px),
+        linear-gradient(to bottom, #1e2937 1px, transparent 1px);
+      background-size: 40px 40px;
+    }
+  </style>
+</head>
+<body class="bg-[#0a0a0f] text-slate-200 font-['Inter'] overflow-x-hidden">
+  <!-- Navbar -->
+  <nav class="fixed top-0 left-0 right-0 z-50 glass border-b border-slate-800">
+    <div class="max-w-7xl mx-auto px-6 py-5 flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <div class="w-9 h-9 bg-gradient-to-br from-indigo-500 to-violet-600 rounded-2xl flex items-center justify-center text-2xl font-bold shadow-lg shadow-indigo-500/50">K</div>
+        <span class="text-3xl font-semibold tracking-tighter text-white">kivex</span>
+      </div>
+      
+      <div class="hidden md:flex items-center gap-10 text-sm font-medium">
+        <a href="#" class="hover:text-indigo-400 transition-colors">Icons</a>
+        <a href="#" class="hover:text-indigo-400 transition-colors">Categories</a>
+        <a href="#" class="hover:text-indigo-400 transition-colors">Docs</a>
+        <a href="#" class="hover:text-indigo-400 transition-colors">Community</a>
+      </div>
+      
+      <div class="flex items-center gap-4">
+        <button onclick="toggleSearch()" 
+                class="px-5 py-2.5 text-sm rounded-3xl border border-slate-700 hover:border-slate-500 transition-all flex items-center gap-2">
+          <i class="fa-solid fa-magnifying-glass"></i>
+          <span>Search icons...</span>
+        </button>
+        <button class="px-6 py-2.5 bg-white text-black rounded-3xl font-semibold text-sm hover:bg-indigo-400 hover:text-white transition-all flex items-center gap-2">
+          <i class="fa-solid fa-github"></i>
+          <span>GitHub</span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section class="min-h-screen hero-bg pt-32 pb-24 flex items-center relative">
+    <div class="max-w-7xl mx-auto px-6 grid md:grid-cols-2 gap-16 items-center">
+      <div class="space-y-8">
+        <div class="inline-flex items-center gap-2 bg-slate-900 border border-indigo-500/30 rounded-full px-5 py-2 text-sm">
+          <div class="w-2 h-2 bg-emerald-400 rounded-full animate-pulse"></div>
+          Open Source • 12,458 Icons
+        </div>
+        
+        <h1 class="text-7xl md:text-8xl font-bold tracking-tighter leading-none text-white">
+          Beautiful.<br>
+          <span class="bg-gradient-to-r from-indigo-400 via-violet-400 to-fuchsia-400 bg-clip-text text-transparent">Vibrant.</span><br>
+          Free.
+        </h1>
+        
+        <p class="text-2xl text-slate-400 max-w-lg">
+          The premium open-source icon library for modern developers and designers.
+        </p>
+        
+        <div class="flex items-center gap-4">
+          <button onclick="document.getElementById('icons-section').scrollIntoView({ behavior: 'smooth' })" 
+                  class="px-10 py-5 bg-gradient-to-r from-indigo-500 to-violet-600 rounded-3xl font-semibold text-lg flex items-center gap-3 hover:scale-105 transition-all shadow-2xl shadow-indigo-500/40">
+            <span>Browse Icons</span>
+            <i class="fa-solid fa-arrow-right"></i>
+          </button>
+          
+          <button class="px-8 py-5 border border-slate-600 hover:border-slate-400 rounded-3xl font-medium text-lg transition-all">
+            npm install kivex
+          </button>
+        </div>
+        
+        <div class="flex items-center gap-8 text-sm">
+          <div class="flex items-center gap-3">
+            <i class="fa-solid fa-check text-emerald-400"></i>
+            <span>MIT License</span>
+          </div>
+          <div class="flex items-center gap-3">
+            <i class="fa-solid fa-check text-emerald-400"></i>
+            <span>SVG + React + Figma</span>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Floating preview -->
+      <div class="relative">
+        <div class="glass rounded-3xl p-6 border border-slate-700 shadow-2xl">
+          <div class="bg-[#111827] rounded-2xl p-5 grid grid-cols-4 gap-4">
+            <!-- Sample icons -->
+            <div class="icon-glow w-12 h-12 bg-gradient-to-br from-rose-400 to-orange-500 rounded-2xl flex items-center justify-center text-3xl">★</div>
+            <div class="icon-glow w-12 h-12 bg-gradient-to-br from-cyan-400 to-blue-500 rounded-2xl flex items-center justify-center text-3xl">⚡</div>
+            <div class="icon-glow w-12 h-12 bg-gradient-to-br from-violet-400 to-purple-500 rounded-2xl flex items-center justify-center text-3xl">🔧</div>
+            <div class="icon-glow w-12 h-12 bg-gradient-to-br from-emerald-400 to-teal-500 rounded-2xl flex items-center justify-center text-3xl">🌐</div>
+          </div>
+        </div>
+        
+        <!-- Extra floating badges -->
+        <div class="absolute -top-6 -right-6 glass px-6 py-3 rounded-3xl border border-indigo-400/30 text-sm flex items-center gap-3 shadow-xl">
+          <span class="text-emerald-400">●</span>
+          248 new this week
+        </div>
+      </div>
+    </div>
+    
+    <div class="absolute bottom-12 left-1/2 flex flex-col items-center">
+      <div class="text-xs tracking-widest text-slate-500 mb-3">SCROLL TO EXPLORE</div>
+      <div class="w-px h-12 bg-gradient-to-b from-transparent via-slate-400 to-transparent"></div>
+    </div>
+  </section>
+
+  <!-- Icon Grid Section -->
+  <section id="icons-section" class="py-24 grid-bg border-t border-slate-800">
+    <div class="max-w-7xl mx-auto px-6">
+      <div class="flex justify-between items-end mb-12">
+        <div>
+          <h2 class="text-5xl font-semibold tracking-tight">Explore the collection</h2>
+          <p class="text-slate-400 mt-3 text-xl">12,458+ vibrant vector icons</p>
+        </div>
+        <div class="hidden md:flex gap-3">
+          <button onclick="filterCategory(this)" class="active-filter px-6 py-3 text-sm rounded-3xl border border-indigo-500 bg-indigo-500/10">All</button>
+          <button onclick="filterCategory(this)" class="px-6 py-3 text-sm rounded-3xl border border-slate-700 hover:border-slate-500">UI</button>
+          <button onclick="filterCategory(this)" class="px-6 py-3 text-sm rounded-3xl border border-slate-700 hover:border-slate-500">Arrows</button>
+          <button onclick="filterCategory(this)" class="px-6 py-3 text-sm rounded-3xl border border-slate-700 hover:border-slate-500">Dev</button>
+        </div>
+      </div>
+      
+      <!-- Icon Grid -->
+      <div class="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-6 lg:grid-cols-8 gap-6" id="iconGrid">
+        <!-- Icons will be populated by JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- Developer Dashboard Preview -->
+  <section class="py-24 bg-slate-950 border-t border-b border-slate-800">
+    <div class="max-w-7xl mx-auto px-6">
+      <div class="text-center mb-16">
+        <h2 class="text-5xl font-semibold tracking-tight mb-4">Built for developers</h2>
+        <p class="text-slate-400 max-w-md mx-auto">Seamless integration with your favorite tools</p>
+      </div>
+      
+      <div class="glass rounded-3xl p-2 border border-slate-700">
+        <div class="bg-[#0f172a] rounded-3xl p-8">
+          <div class="flex justify-between mb-8">
+            <div class="flex items-center gap-4">
+              <div class="text-indigo-400">
+                <i class="fa-solid fa-cube text-3xl"></i>
+              </div>
+              <div>
+                <div class="font-semibold">kivex-react</div>
+                <div class="text-xs text-slate-500">v2.4.1 • 248 components</div>
+              </div>
+            </div>
+            <div class="text-emerald-400 text-sm flex items-center gap-2">
+              <i class="fa-solid fa-circle-check"></i> Ready to use
+            </div>
+          </div>
+          
+          <!-- Fake dashboard grid -->
+          <div class="grid grid-cols-2 md:grid-cols-4 gap-6">
+            <div class="bg-slate-900/70 rounded-2xl p-5 text-center">
+              <div class="text-5xl mb-3">🚀</div>
+              <div class="text-sm text-slate-400">Speed</div>
+              <div class="text-3xl font-semibold text-white">Lightning</div>
+            </div>
+            <div class="bg-slate-900/70 rounded-2xl p-5 text-center">
+              <div class="text-5xl mb-3">🎨</div>
+              <div class="text-sm text-slate-400">Customizable</div>
+              <div class="text-3xl font-semibold text-white">Tailwind</div>
+            </div>
+            <div class="bg-slate-900/70 rounded-2xl p-5 text-center">
+              <div class="text-5xl mb-3">📱</div>
+              <div class="text-sm text-slate-400">Responsive</div>
+              <div class="text-3xl font-semibold text-white">Everywhere</div>
+            </div>
+            <div class="bg-slate-900/70 rounded-2xl p-5 text-center">
+              <div class="text-5xl mb-3">🔄</div>
+              <div class="text-sm text-slate-400">Live Preview</div>
+              <div class="text-3xl font-semibold text-white">Instant</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-black py-20 border-t border-slate-800">
+    <div class="max-w-7xl mx-auto px-6">
+      <div class="flex flex-col md:flex-row justify-between gap-12">
+        <div>
+          <div class="flex items-center gap-3 mb-6">
+            <div class="w-9 h-9 bg-gradient-to-br from-indigo-500 to-violet-600 rounded-2xl flex items-center justify-center text-2xl font-bold">K</div>
+            <span class="text-3xl font-semibold tracking-tighter">kivex</span>
+          </div>
+          <p class="text-slate-400 max-w-xs">Free. Open. Beautiful icons for the modern web.</p>
+        </div>
+        
+        <div class="grid grid-cols-3 gap-16">
+          <div>
+            <h4 class="font-medium mb-4">Product</h4>
+            <ul class="space-y-3 text-sm text-slate-400">
+              <li><a href="#" class="hover:text-white">Browse Icons</a></li>
+              <li><a href="#" class="hover:text-white">Figma Plugin</a></li>
+              <li><a href="#" class="hover:text-white">React Library</a></li>
+            </ul>
+          </div>
+          <div>
+            <h4 class="font-medium mb-4">Community</h4>
+            <ul class="space-y-3 text-sm text-slate-400">
+              <li><a href="#" class="hover:text-white">Discord</a></li>
+              <li><a href="#" class="hover:text-white">GitHub</a></li>
+              <li><a href="#" class="hover:text-white">Twitter</a></li>
+            </ul>
+          </div>
+          <div>
+            <h4 class="font-medium mb-4">Resources</h4>
+            <ul class="space-y-3 text-sm text-slate-400">
+              <li><a href="#" class="hover:text-white">Documentation</a></li>
+              <li><a href="#" class="hover:text-white">Changelog</a></li>
+              <li><a href="#" class="hover:text-white">Contribute</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      
+      <div class="mt-20 pt-8 border-t border-slate-800 text-center text-xs text-slate-500">
+        © 2026 Kivex. Open source under MIT License.
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Tailwind script already loaded
+    
+    function populateIcons() {
+      const icons = ['🚀','📱','🔥','💎','⚙️','🌈','🔍','📊','🎯','🧩','🔗','📦','🛠️','📍','🌐','📈','🔒','⭐','♻️','🎨','💻','📝','🔋','📡'];
+      const container = document.getElementById('iconGrid');
+      
+      container.innerHTML = '';
+      
+      icons.forEach((icon, index) => {
+        const div = document.createElement('div');
+        div.className = `icon-glow aspect-square bg-slate-900 hover:bg-slate-800 border border-slate-700 rounded-3xl flex items-center justify-center text-5xl cursor-pointer`;
+        div.innerHTML = icon;
+        container.appendChild(div);
+      });
+    }
+    
+    function filterCategory(el) {
+      document.querySelectorAll('button').forEach(btn => {
+        btn.classList.remove('active-filter', 'border-indigo-500', 'bg-indigo-500/10');
+      });
+      el.classList.add('active-filter', 'border-indigo-500', 'bg-indigo-500/10');
+    }
+    
+    function toggleSearch() {
+      alert("🔎 Search bar coming soon in full version! ✨");
+    }
+    
+    // Initialize
+    window.onload = function() {
+      populateIcons();
+      
+      // Keyboard shortcut hint
+      console.log('%cKivex UI ready! Press "/" to search icons.', 'color: #6366f1; font-size: 13px');
+    };
+  </script>
+</body>
+</html>
