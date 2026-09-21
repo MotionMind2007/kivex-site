@@ -3,137 +3,365 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Kivex Icons Ecosystem</title>
-  <!-- Tailwind CSS via CDN -->
+  <title>Kivex Icons — Premium Open Source Icon Library</title>
+  <meta name="description" content="Browse, search, preview and copy 300+ pixel-perfect open-source SVG icons from Kivex.">
   <script src="https://cdn.tailwindcss.com"></script>
-  <!-- Google Fonts: Inter -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <script>
     tailwind.config = {
+      darkMode: 'class',
       theme: {
         extend: {
-          fontFamily: {
-            sans: ['Inter', 'sans-serif'],
+          fontFamily: { sans: ['Inter', 'system-ui', 'sans-serif'] },
+          colors: {
+            brand: {
+              50: '#eef2ff', 100: '#e0e7ff', 200: '#c7d2fe', 300: '#a5b4fc',
+              400: '#818cf8', 500: '#6366f1', 600: '#4f46e5', 700: '#4338ca',
+              800: '#3730a3', 900: '#312e81'
+            }
           },
-        },
-      },
+          boxShadow: {
+            'soft': '0 2px 15px -3px rgba(0,0,0,0.07), 0 10px 20px -2px rgba(0,0,0,0.04)',
+            'glow': '0 0 0 1px rgba(99,102,241,0.15), 0 8px 24px -4px rgba(99,102,241,0.25)',
+            'card': '0 1px 3px rgba(0,0,0,0.04), 0 4px 12px rgba(0,0,0,0.04)'
+          },
+          animation: {
+            'fade-in': 'fadeIn 0.35s ease-out',
+            'slide-up': 'slideUp 0.4s cubic-bezier(0.16,1,0.3,1)',
+            'scale-in': 'scaleIn 0.25s cubic-bezier(0.16,1,0.3,1)',
+            'shimmer': 'shimmer 1.5s infinite'
+          },
+          keyframes: {
+            fadeIn: { '0%': { opacity: '0' }, '100%': { opacity: '1' } },
+            slideUp: { '0%': { opacity: '0', transform: 'translateY(12px)' }, '100%': { opacity: '1', transform: 'translateY(0)' } },
+            scaleIn: { '0%': { opacity: '0', transform: 'scale(0.95)' }, '100%': { opacity: '1', transform: 'scale(1)' } },
+            shimmer: { '0%': { backgroundPosition: '-200% 0' }, '100%': { backgroundPosition: '200% 0' } }
+          }
+        }
+      }
     }
   </script>
+  <style>
+    html { scroll-behavior: smooth; }
+    body { -webkit-font-smoothing: antialiased; }
+    /* Custom scrollbar */
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 4px; }
+    .dark ::-webkit-scrollbar-thumb { background: #475569; }
+    ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+    /* Icon card hover lift */
+    .icon-card { transition: transform 0.2s cubic-bezier(0.16,1,0.3,1), box-shadow 0.2s, border-color 0.2s; }
+    .icon-card:hover { transform: translateY(-3px); }
+    /* Modal backdrop */
+    .modal-backdrop { backdrop-filter: blur(8px); }
+    /* Skeleton shimmer */
+    .skeleton {
+      background: linear-gradient(90deg, #f1f5f9 25%, #e2e8f0 50%, #f1f5f9 75%);
+      background-size: 200% 100%;
+      animation: shimmer 1.5s infinite;
+    }
+    .dark .skeleton {
+      background: linear-gradient(90deg, #1e293b 25%, #334155 50%, #1e293b 75%);
+      background-size: 200% 100%;
+    }
+    /* Focus ring */
+    .focus-ring:focus-visible { outline: 2px solid #6366f1; outline-offset: 2px; }
+    /* Code block */
+    pre.code-block { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+    /* Inline SVG icons — inherit color via currentColor */
+    .kivex-icon svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+    .kivex-icon-sm { width: 1.5rem; height: 1.5rem; }
+    .kivex-icon-md { width: 2rem; height: 2rem; }
+    .kivex-icon-lg { width: 3.5rem; height: 3.5rem; }
+    .kivex-icon-xl { width: 4rem; height: 4rem; }
+  </style>
 </head>
-<body class="bg-slate-50 text-slate-800 font-sans min-h-screen flex flex-col antialiased">
+<body class="bg-slate-50 text-slate-800 font-sans min-h-screen flex flex-col antialiased transition-colors duration-300">
 
   <!-- Header / Navbar -->
-  <header class="bg-white border-b border-slate-200 sticky top-0 z-30 shadow-sm">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex flex-col md:flex-row md:items-center md:justify-between gap-4">
-      <div class="flex items-center space-x-3">
-        <div class="w-10 h-10 rounded-xl bg-indigo-600 flex items-center justify-center text-white shadow-md shadow-indigo-200">
-          <!-- Logo Icon -->
-          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"></path>
-          </svg>
-        </div>
-        <div>
-          <h1 class="text-xl font-bold text-slate-900 leading-tight">Kivex Icons</h1>
-          <p class="text-xs text-slate-500 font-medium">300+ Open Source Vector Icons</p>
+  <header class="bg-white/90 dark:bg-slate-900/90 border-b border-slate-200/80 dark:border-slate-800 sticky top-0 z-40 backdrop-blur-xl shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+      <!-- Logo & Brand -->
+      <div class="flex items-center gap-3 min-w-0">
+        <img
+          src="https://raw.githubusercontent.com/MotionMind2007/Kivex/main/assets/kivex-logo.png"
+          alt="Kivex Logo"
+          class="w-10 h-10 rounded-xl object-contain shadow-md shadow-indigo-200/50 dark:shadow-indigo-900/30 ring-1 ring-slate-200/60 dark:ring-slate-700"
+          width="40"
+          height="40"
+        />
+        <div class="min-w-0">
+          <h1 class="text-lg sm:text-xl font-bold text-slate-900 dark:text-white leading-tight tracking-tight">Kivex Icons</h1>
+          <p class="text-[11px] sm:text-xs text-slate-500 dark:text-slate-400 font-medium truncate">300+ Open Source Vector Icons</p>
         </div>
       </div>
 
-      <!-- Search Input Bar -->
-      <div class="relative w-full md:w-96">
-        <div class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-400">
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
-          </svg>
+      <!-- Right controls -->
+      <div class="flex items-center gap-2 sm:gap-3 flex-1 sm:flex-initial sm:justify-end">
+        <!-- Search -->
+        <div class="relative flex-1 sm:w-72 lg:w-80">
+          <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-slate-400">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+            </svg>
+          </div>
+          <input
+            type="text"
+            id="search-input"
+            placeholder="Search icons…"
+            autocomplete="off"
+            class="w-full pl-10 pr-9 py-2.5 bg-slate-100/80 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 rounded-xl text-sm text-slate-800 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-indigo-500/80 focus:bg-white dark:focus:bg-slate-800 focus:border-transparent transition placeholder-slate-400 dark:placeholder-slate-500"
+          />
+          <button id="clear-search" class="hidden absolute inset-y-0 right-0 pr-3 flex items-center text-slate-400 hover:text-slate-600 dark:hover:text-slate-300 focus-ring rounded" aria-label="Clear search">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+            </svg>
+          </button>
         </div>
-        <input 
-          type="text" 
-          id="search-input" 
-          placeholder="Search icons by name..." 
-          class="w-full pl-10 pr-10 py-2.5 bg-slate-100/80 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:bg-white transition duration-200 placeholder-slate-400"
-        />
-        <button 
-          id="clear-search" 
-          class="hidden absolute inset-y-0 right-0 pr-3 flex items-center text-slate-400 hover:text-slate-600">
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+
+        <!-- View toggle -->
+        <div class="hidden sm:flex items-center bg-slate-100 dark:bg-slate-800 rounded-xl p-0.5 border border-slate-200 dark:border-slate-700">
+          <button id="view-grid" class="p-2 rounded-lg bg-white dark:bg-slate-700 text-indigo-600 dark:text-indigo-400 shadow-sm transition" title="Grid view" aria-label="Grid view">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"/>
+            </svg>
+          </button>
+          <button id="view-list" class="p-2 rounded-lg text-slate-500 dark:text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 transition" title="List view" aria-label="List view">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/>
+            </svg>
+          </button>
+        </div>
+
+        <!-- Dark mode -->
+        <button id="theme-toggle" class="p-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition focus-ring" title="Toggle dark mode" aria-label="Toggle dark mode">
+          <svg id="icon-sun" class="w-5 h-5 hidden dark:block" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/>
+          </svg>
+          <svg id="icon-moon" class="w-5 h-5 block dark:hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/>
           </svg>
         </button>
+
+        <!-- GitHub -->
+        <a href="https://github.com/MotionMind2007/Kivex" target="_blank" rel="noopener noreferrer"
+           class="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-2.5 bg-slate-900 dark:bg-white text-white dark:text-slate-900 text-sm font-semibold rounded-xl hover:bg-slate-800 dark:hover:bg-slate-100 transition shadow-sm focus-ring">
+          <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+            <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/>
+          </svg>
+          <span class="hidden lg:inline">GitHub</span>
+        </a>
       </div>
     </div>
   </header>
 
-  <!-- Hero & Stats Section -->
-  <section class="bg-gradient-to-b from-white to-slate-50 border-b border-slate-200/80 py-8 px-4 sm:px-6 lg:px-8">
-    <div class="max-w-7xl mx-auto flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-      <div>
-        <h2 class="text-2xl font-bold text-slate-900 tracking-tight">Icon Library</h2>
-        <p class="text-sm text-slate-600 mt-1">Browse, search, and click any icon to copy its SVG code or name.</p>
+  <!-- Hero -->
+  <section class="relative overflow-hidden border-b border-slate-200/80 dark:border-slate-800 bg-gradient-to-b from-white via-slate-50/80 to-slate-50 dark:from-slate-900 dark:via-slate-900 dark:to-slate-950">
+    <div class="absolute inset-0 bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-indigo-100/40 via-transparent to-transparent dark:from-indigo-950/30 pointer-events-none"></div>
+    <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10">
+      <div class="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-6">
+        <div class="max-w-xl">
+          <div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-indigo-50 dark:bg-indigo-950/60 text-indigo-700 dark:text-indigo-300 text-[11px] font-semibold tracking-wide uppercase mb-3 border border-indigo-100 dark:border-indigo-900/50">
+            <span class="w-1.5 h-1.5 rounded-full bg-indigo-500 animate-pulse"></span>
+            Open Source · MIT
+          </div>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white tracking-tight">
+            Icon Library
+          </h2>
+          <p class="mt-2 text-sm sm:text-base text-slate-600 dark:text-slate-400 leading-relaxed">
+            Browse, search &amp; click any icon to copy its name or SVG. Built for modern web, React, Vue, Solid &amp; more.
+          </p>
+        </div>
+        <div class="flex flex-wrap items-center gap-2.5">
+          <span id="icon-count" class="inline-flex items-center gap-1.5 px-3.5 py-2 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 text-sm font-semibold rounded-xl border border-slate-200 dark:border-slate-700 shadow-card">
+            <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+            Loading…
+          </span>
+          <span class="inline-flex items-center gap-1.5 px-3.5 py-2 bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 text-sm font-medium rounded-xl border border-slate-200 dark:border-slate-700 shadow-card">
+            <svg class="w-4 h-4 text-indigo-500" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/>
+            </svg>
+            Pixel-perfect SVG
+          </span>
+        </div>
       </div>
-      <div class="flex items-center space-x-3 text-xs">
-        <span class="px-3 py-1.5 bg-indigo-50 text-indigo-700 font-semibold rounded-lg border border-indigo-100/80" id="icon-count">
-          Loading icons...
+
+      <!-- Quick tips / keyboard -->
+      <div class="mt-6 flex flex-wrap gap-3 text-xs text-slate-500 dark:text-slate-400">
+        <span class="inline-flex items-center gap-1.5">
+          <kbd class="px-1.5 py-0.5 rounded bg-slate-200/80 dark:bg-slate-800 font-mono text-[10px] border border-slate-300/60 dark:border-slate-700">Click</kbd>
+          Preview &amp; copy
         </span>
-        <a href="https://github.com/MotionMind2007/Kivex/tree/main/icons" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 bg-slate-900 text-white font-medium rounded-lg hover:bg-slate-800 transition flex items-center space-x-1.5 shadow-sm">
-          <span>GitHub Repo</span>
-          <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24">
-            <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"></path>
-          </svg>
-        </a>
+        <span class="inline-flex items-center gap-1.5">
+          <kbd class="px-1.5 py-0.5 rounded bg-slate-200/80 dark:bg-slate-800 font-mono text-[10px] border border-slate-300/60 dark:border-slate-700">/</kbd>
+          Focus search
+        </span>
+        <span class="inline-flex items-center gap-1.5">
+          <kbd class="px-1.5 py-0.5 rounded bg-slate-200/80 dark:bg-slate-800 font-mono text-[10px] border border-slate-300/60 dark:border-slate-700">Esc</kbd>
+          Close modal
+        </span>
       </div>
     </div>
   </section>
 
-  <!-- Main Content Area -->
+  <!-- Main -->
   <main class="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8">
-    
-    <!-- Loading Spinner -->
-    <div id="loading-state" class="flex flex-col items-center justify-center py-20 space-y-4">
-      <div class="w-10 h-10 border-4 border-indigo-200 border-t-indigo-600 rounded-full animate-spin"></div>
-      <p class="text-sm text-slate-500 font-medium">Fetching icons directly from GitHub repository...</p>
+    <!-- Toolbar: sort + density -->
+    <div id="toolbar" class="hidden mb-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+      <p id="result-label" class="text-sm text-slate-500 dark:text-slate-400"></p>
+      <div class="flex items-center gap-2">
+        <label for="sort-select" class="text-xs font-medium text-slate-500 dark:text-slate-400">Sort</label>
+        <select id="sort-select" class="text-sm bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg px-3 py-1.5 text-slate-700 dark:text-slate-200 focus:outline-none focus:ring-2 focus:ring-indigo-500/70 cursor-pointer">
+          <option value="name-asc">Name A–Z</option>
+          <option value="name-desc">Name Z–A</option>
+        </select>
+      </div>
     </div>
 
-    <!-- Error State -->
-    <div id="error-state" class="hidden max-w-md mx-auto text-center py-16 px-4">
-      <div class="w-12 h-12 rounded-full bg-rose-100 text-rose-600 flex items-center justify-center mx-auto mb-4">
-        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path>
+    <!-- Loading -->
+    <div id="loading-state" class="flex flex-col items-center justify-center py-24 space-y-5">
+      <div class="relative">
+        <div class="w-12 h-12 border-[3px] border-indigo-200 dark:border-indigo-900 border-t-indigo-600 dark:border-t-indigo-400 rounded-full animate-spin"></div>
+      </div>
+      <div class="text-center space-y-1">
+        <p class="text-sm font-medium text-slate-700 dark:text-slate-300">Fetching icons from GitHub…</p>
+        <p class="text-xs text-slate-500 dark:text-slate-500">Direct from the official Kivex repository</p>
+      </div>
+      <!-- Skeleton grid hint -->
+      <div class="grid grid-cols-2 sm:grid-cols-4 md:grid-cols-6 gap-4 w-full max-w-3xl mt-4 opacity-60">
+        <div class="skeleton h-28 rounded-2xl"></div>
+        <div class="skeleton h-28 rounded-2xl"></div>
+        <div class="skeleton h-28 rounded-2xl"></div>
+        <div class="skeleton h-28 rounded-2xl hidden sm:block"></div>
+        <div class="skeleton h-28 rounded-2xl hidden md:block"></div>
+        <div class="skeleton h-28 rounded-2xl hidden md:block"></div>
+      </div>
+    </div>
+
+    <!-- Error -->
+    <div id="error-state" class="hidden max-w-md mx-auto text-center py-16 px-4 animate-fade-in">
+      <div class="w-14 h-14 rounded-2xl bg-rose-100 dark:bg-rose-950/50 text-rose-600 dark:text-rose-400 flex items-center justify-center mx-auto mb-4 border border-rose-200/60 dark:border-rose-900/40">
+        <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.75">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/>
         </svg>
       </div>
-      <h3 class="text-lg font-semibold text-slate-900">Failed to load icons</h3>
-      <p class="text-sm text-slate-500 mt-1 mb-4" id="error-message">GitHub API request limit reached or network error.</p>
-      <button onclick="fetchIcons()" class="px-4 py-2 bg-indigo-600 text-white text-sm font-medium rounded-lg hover:bg-indigo-700 transition">Try Again</button>
+      <h3 class="text-lg font-semibold text-slate-900 dark:text-white">Failed to load icons</h3>
+      <p class="text-sm text-slate-500 dark:text-slate-400 mt-1.5 mb-5" id="error-message">GitHub API rate limit or network error.</p>
+      <button onclick="fetchIcons()" class="inline-flex items-center gap-2 px-5 py-2.5 bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-semibold rounded-xl transition shadow-sm focus-ring">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/>
+        </svg>
+        Try Again
+      </button>
     </div>
 
-    <!-- Empty / No Search Result State -->
-    <div id="empty-state" class="hidden text-center py-16">
-      <div class="w-12 h-12 rounded-full bg-slate-100 text-slate-400 flex items-center justify-center mx-auto mb-3">
-        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+    <!-- Empty -->
+    <div id="empty-state" class="hidden text-center py-20 animate-fade-in">
+      <div class="w-14 h-14 rounded-2xl bg-slate-100 dark:bg-slate-800 text-slate-400 flex items-center justify-center mx-auto mb-4">
+        <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.75">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
         </svg>
       </div>
-      <p class="text-base font-semibold text-slate-800">No icons found</p>
-      <p class="text-sm text-slate-500 mt-0.5">Try searching with a different keyword.</p>
+      <p class="text-base font-semibold text-slate-800 dark:text-slate-200">No icons found</p>
+      <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">Try a different keyword or clear the search.</p>
+      <button id="empty-clear" class="mt-4 text-sm font-medium text-indigo-600 dark:text-indigo-400 hover:underline">Clear search</button>
     </div>
 
-    <!-- Icons Grid -->
-    <div id="icon-grid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-4"></div>
+    <!-- Icons Grid / List -->
+    <div id="icon-grid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 gap-3 sm:gap-4"></div>
   </main>
 
   <!-- Footer -->
-  <footer class="bg-white border-t border-slate-200 py-6 mt-auto">
-    <div class="max-w-7xl mx-auto px-4 text-center text-xs text-slate-500">
-      <p>Kivex Icons Ecosystem &bull; Powered by GitHub API & Tailwind CSS</p>
+  <footer class="bg-white dark:bg-slate-900 border-t border-slate-200 dark:border-slate-800 py-8 mt-auto">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col sm:flex-row items-center justify-between gap-4">
+        <div class="flex items-center gap-3">
+          <img src="https://raw.githubusercontent.com/MotionMind2007/Kivex/main/assets/kivex-logo.png" alt="" class="w-8 h-8 rounded-lg object-contain opacity-90" width="32" height="32"/>
+          <div>
+            <p class="text-sm font-semibold text-slate-800 dark:text-slate-200">Kivex Icons Ecosystem</p>
+            <p class="text-xs text-slate-500 dark:text-slate-400">MIT License · Powered by GitHub API &amp; Tailwind</p>
+          </div>
+        </div>
+        <div class="flex items-center gap-4 text-xs text-slate-500 dark:text-slate-400">
+          <a href="https://github.com/MotionMind2007/Kivex" target="_blank" rel="noopener" class="hover:text-indigo-600 dark:hover:text-indigo-400 transition">Repository</a>
+          <a href="https://www.npmjs.com/package/kivex-icons" target="_blank" rel="noopener" class="hover:text-indigo-600 dark:hover:text-indigo-400 transition">npm</a>
+          <a href="https://github.com/MotionMind2007/Kivex/blob/main/LICENSE" target="_blank" rel="noopener" class="hover:text-indigo-600 dark:hover:text-indigo-400 transition">License</a>
+        </div>
+      </div>
     </div>
   </footer>
 
-  <!-- Toast Notification -->
-  <div id="toast" class="fixed bottom-6 right-6 transform translate-y-20 opacity-0 transition-all duration-300 ease-in-out bg-slate-900 text-white px-4 py-3 rounded-xl shadow-xl flex items-center space-x-2 text-sm z-50 pointer-events-none">
-    <svg class="w-5 h-5 text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
-    </svg>
-    <span id="toast-message">Copied to clipboard!</span>
+  <!-- Icon Detail Modal -->
+  <div id="modal" class="fixed inset-0 z-50 hidden" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div id="modal-backdrop" class="absolute inset-0 bg-slate-900/50 dark:bg-black/60 modal-backdrop"></div>
+    <div class="absolute inset-0 flex items-center justify-center p-4 pointer-events-none">
+      <div id="modal-panel" class="pointer-events-auto w-full max-w-lg bg-white dark:bg-slate-900 rounded-2xl shadow-2xl border border-slate-200/80 dark:border-slate-700 overflow-hidden animate-scale-in">
+        <!-- Modal header -->
+        <div class="flex items-center justify-between px-5 py-4 border-b border-slate-100 dark:border-slate-800">
+          <h3 id="modal-title" class="text-base font-bold text-slate-900 dark:text-white truncate pr-4"></h3>
+          <button id="modal-close" class="p-2 rounded-lg text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition focus-ring" aria-label="Close">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+            </svg>
+          </button>
+        </div>
+        <!-- Preview -->
+        <div class="px-5 pt-6 pb-4 flex flex-col items-center">
+          <div class="w-28 h-28 sm:w-32 sm:h-32 rounded-2xl bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 flex items-center justify-center mb-5 shadow-inner text-slate-800 dark:text-slate-100">
+            <div id="modal-icon-wrap" class="kivex-icon kivex-icon-xl" aria-hidden="true"></div>
+          </div>
+          <p class="text-xs text-slate-500 dark:text-slate-400 font-mono" id="modal-filename"></p>
+        </div>
+        <!-- Actions -->
+        <div class="px-5 pb-5 space-y-3">
+          <div class="grid grid-cols-2 gap-2.5">
+            <button id="btn-copy-name" class="flex items-center justify-center gap-2 px-4 py-2.5 bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-semibold rounded-xl transition shadow-sm focus-ring">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/>
+              </svg>
+              Copy Name
+            </button>
+            <button id="btn-copy-svg" class="flex items-center justify-center gap-2 px-4 py-2.5 bg-slate-900 dark:bg-slate-100 hover:bg-slate-800 dark:hover:bg-white text-white dark:text-slate-900 text-sm font-semibold rounded-xl transition shadow-sm focus-ring">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"/>
+              </svg>
+              Copy SVG
+            </button>
+          </div>
+          <button id="btn-download" class="w-full flex items-center justify-center gap-2 px-4 py-2.5 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 text-sm font-semibold rounded-xl transition border border-slate-200 dark:border-slate-700 focus-ring">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/>
+            </svg>
+            Download SVG
+          </button>
+          <!-- Usage snippet -->
+          <div class="rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 overflow-hidden">
+            <div class="flex items-center justify-between px-3 py-2 border-b border-slate-200/80 dark:border-slate-700">
+              <span class="text-[11px] font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">Usage</span>
+              <button id="btn-copy-snippet" class="text-[11px] font-medium text-indigo-600 dark:text-indigo-400 hover:underline">Copy</button>
+            </div>
+            <pre id="modal-snippet" class="code-block px-3 py-2.5 text-xs text-slate-700 dark:text-slate-300 overflow-x-auto leading-relaxed"></pre>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="fixed bottom-6 right-6 z-50 transform translate-y-16 opacity-0 transition-all duration-300 ease-out pointer-events-none">
+    <div class="bg-slate-900 dark:bg-slate-100 text-white dark:text-slate-900 px-4 py-3 rounded-xl shadow-xl flex items-center gap-2.5 text-sm font-medium border border-slate-800 dark:border-slate-200">
+      <svg class="w-5 h-5 text-emerald-400 dark:text-emerald-600 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/>
+      </svg>
+      <span id="toast-message">Copied!</span>
+    </div>
   </div>
 
   <script>
@@ -141,121 +369,378 @@
     const RAW_BASE_URL = "https://raw.githubusercontent.com/MotionMind2007/Kivex/main/icons/";
 
     let allIcons = [];
+    let currentIcons = [];
+    let viewMode = "grid";
+    let currentModalIcon = null;
 
-    const iconGrid = document.getElementById('icon-grid');
-    const loadingState = document.getElementById('loading-state');
-    const errorState = document.getElementById('error-state');
-    const emptyState = document.getElementById('empty-state');
-    const searchInput = document.getElementById('search-input');
-    const clearSearchBtn = document.getElementById('clear-search');
-    const iconCount = document.getElementById('icon-count');
-    const toast = document.getElementById('toast');
-    const toastMessage = document.getElementById('toast-message');
+    // Cache: rawUrl -> SVG markup string
+    const svgCache = new Map();
 
-    async function fetchIcons() {
-      loadingState.classList.remove('hidden');
-      errorState.classList.add('hidden');
-      iconGrid.innerHTML = '';
-      
+    const $ = (id) => document.getElementById(id);
+    const iconGrid = $("icon-grid");
+    const loadingState = $("loading-state");
+    const errorState = $("error-state");
+    const emptyState = $("empty-state");
+    const searchInput = $("search-input");
+    const clearSearchBtn = $("clear-search");
+    const iconCount = $("icon-count");
+    const toolbar = $("toolbar");
+    const resultLabel = $("result-label");
+    const sortSelect = $("sort-select");
+    const toast = $("toast");
+    const toastMessage = $("toast-message");
+    const modal = $("modal");
+    const modalTitle = $("modal-title");
+    const modalFilename = $("modal-filename");
+    const modalIconWrap = $("modal-icon-wrap");
+    const modalSnippet = $("modal-snippet");
+
+    // ——— Theme ———
+    function initTheme() {
+      const saved = localStorage.getItem("kivex-theme");
+      const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+      if (saved === "dark" || (!saved && prefersDark)) {
+        document.documentElement.classList.add("dark");
+      }
+    }
+    function toggleTheme() {
+      const isDark = document.documentElement.classList.toggle("dark");
+      localStorage.setItem("kivex-theme", isDark ? "dark" : "light");
+    }
+    $("theme-toggle").addEventListener("click", toggleTheme);
+    initTheme();
+
+    // ——— SVG helpers (icons use stroke="currentColor" — must be inlined to show) ———
+    function normalizeSvg(svgText) {
+      // Strip XML declaration / comments; keep a single <svg> root
+      let s = svgText
+        .replace(/<\?xml[^?]*\?>/gi, "")
+        .replace(/<!--[\s\S]*?-->/g, "")
+        .trim();
+      // Ensure currentColor is present (already is) and remove fixed width/height so CSS can size it
+      s = s.replace(/<svg([^>]*)>/i, (match, attrs) => {
+        let a = attrs
+          .replace(/\s(width|height)="[^"]*"/gi, "")
+          .replace(/\s(width|height)='[^']*'/gi, "");
+        if (!/class=/.test(a)) a += ' class="kivex-svg"';
+        return `<svg${a}>`;
+      });
+      return s;
+    }
+
+    async function loadSvg(rawUrl) {
+      if (svgCache.has(rawUrl)) return svgCache.get(rawUrl);
+      const res = await fetch(rawUrl);
+      if (!res.ok) throw new Error(`SVG ${res.status}`);
+      const text = await res.text();
+      const normalized = normalizeSvg(text);
+      svgCache.set(rawUrl, normalized);
+      return normalized;
+    }
+
+    async function injectSvg(container, rawUrl, sizeClass) {
+      if (!container) return;
+      container.className = `kivex-icon ${sizeClass || "kivex-icon-md"}`;
+      container.innerHTML = `<span class="block w-full h-full rounded bg-slate-200/60 dark:bg-slate-700/60 animate-pulse"></span>`;
       try {
-        const response = await fetch(GITHUB_API_URL);
-        if (!response.ok) throw new Error(`HTTP error! status: ${response.status}`);
-        
-        const files = await response.json();
-        
-        // Filter only SVG files
-        allIcons = files
-          .filter(file => file.name.endsWith('.svg'))
-          .map(file => ({
-            name: file.name.replace('.svg', ''),
-            fileName: file.name,
-            rawUrl: `${RAW_BASE_URL}${file.name}`
-          }));
-
-        loadingState.classList.add('hidden');
-        renderIcons(allIcons);
-      } catch (err) {
-        console.error("Fetch error:", err);
-        loadingState.classList.add('hidden');
-        errorState.classList.remove('hidden');
-        document.getElementById('error-message').textContent = err.message || "Failed to retrieve icons from GitHub.";
+        const svg = await loadSvg(rawUrl);
+        container.innerHTML = svg;
+      } catch (e) {
+        console.warn("Icon load failed:", rawUrl, e);
+        container.innerHTML = `<span class="text-[10px] text-rose-400">?</span>`;
       }
     }
 
-    function renderIcons(icons) {
-      iconGrid.innerHTML = '';
-      iconCount.textContent = `${icons.length} Icon${icons.length === 1 ? '' : 's'}`;
-
-      if (icons.length === 0) {
-        emptyState.classList.remove('hidden');
+    // Lazy-load only visible cards (performance for 300+)
+    let io = null;
+    function observeIcon(el, rawUrl, sizeClass) {
+      if (!("IntersectionObserver" in window)) {
+        injectSvg(el, rawUrl, sizeClass);
         return;
       }
-      emptyState.classList.add('hidden');
-
-      icons.forEach(icon => {
-        const card = document.createElement('div');
-        card.className = "group relative bg-white border border-slate-200 rounded-2xl p-4 flex flex-col items-center justify-center hover:border-indigo-400 hover:shadow-lg hover:shadow-indigo-500/5 transition-all duration-200 cursor-pointer overflow-hidden";
-        card.title = icon.name; // Full tooltip on hover
-        
-        card.innerHTML = `
-          <div class="w-12 h-12 mb-3 flex items-center justify-center text-slate-700 group-hover:text-indigo-600 group-hover:scale-110 transition-transform duration-200">
-            <img 
-              src="${icon.rawUrl}" 
-              alt="${icon.name}" 
-              class="w-8 h-8 object-contain filter group-hover:drop-shadow" 
-              loading="lazy"
-            />
-          </div>
-          <span class="w-full text-center text-xs font-medium text-slate-600 group-hover:text-slate-900 truncate px-1">
-            ${icon.name}
-          </span>
-        `;
-
-        // Click event to copy icon name
-        card.addEventListener('click', () => {
-          navigator.clipboard.writeText(icon.name);
-          showToast(`Copied "${icon.name}" to clipboard`);
-        });
-
-        iconGrid.appendChild(card);
-      });
+      if (!io) {
+        io = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (!entry.isIntersecting) return;
+              const node = entry.target;
+              const url = node.dataset.rawUrl;
+              const size = node.dataset.sizeClass;
+              if (url) {
+                injectSvg(node, url, size);
+                delete node.dataset.rawUrl;
+              }
+              io.unobserve(node);
+            });
+          },
+          { rootMargin: "120px", threshold: 0.01 }
+        );
+      }
+      el.dataset.rawUrl = rawUrl;
+      el.dataset.sizeClass = sizeClass || "kivex-icon-md";
+      io.observe(el);
     }
 
-    // Search Filtering
-    searchInput.addEventListener('input', (e) => {
-      const query = e.target.value.toLowerCase().trim();
-      
-      if (query.length > 0) {
-        clearSearchBtn.classList.remove('hidden');
-      } else {
-        clearSearchBtn.classList.add('hidden');
-      }
+    // ——— Fetch icon list ———
+    async function fetchIcons() {
+      loadingState.classList.remove("hidden");
+      errorState.classList.add("hidden");
+      emptyState.classList.add("hidden");
+      toolbar.classList.add("hidden");
+      iconGrid.innerHTML = "";
 
-      const filtered = allIcons.filter(icon => icon.name.toLowerCase().includes(query));
-      renderIcons(filtered);
+      try {
+        const response = await fetch(GITHUB_API_URL);
+        if (!response.ok) throw new Error(`HTTP ${response.status} — ${response.statusText}`);
+        const files = await response.json();
+        if (!Array.isArray(files)) throw new Error("Unexpected API response");
+
+        allIcons = files
+          .filter((f) => f.name && f.name.endsWith(".svg"))
+          .map((f) => ({
+            name: f.name.replace(/\.svg$/i, ""),
+            fileName: f.name,
+            // Do NOT encodeURIComponent the whole name if it only has safe chars — keep simple path
+            rawUrl: RAW_BASE_URL + f.name,
+          }))
+          .sort((a, b) => a.name.localeCompare(b.name));
+
+        loadingState.classList.add("hidden");
+        toolbar.classList.remove("hidden");
+        applyFilters();
+      } catch (err) {
+        console.error(err);
+        loadingState.classList.add("hidden");
+        errorState.classList.remove("hidden");
+        $("error-message").textContent = err.message || "Failed to retrieve icons from GitHub.";
+      }
+    }
+
+    // ——— Filters & Sort ———
+    function applyFilters() {
+      const query = searchInput.value.toLowerCase().trim();
+      let list = query
+        ? allIcons.filter((i) => i.name.toLowerCase().includes(query))
+        : [...allIcons];
+
+      const sort = sortSelect.value;
+      if (sort === "name-desc") list.sort((a, b) => b.name.localeCompare(a.name));
+      else list.sort((a, b) => a.name.localeCompare(b.name));
+
+      currentIcons = list;
+      renderIcons(list);
+
+      const total = allIcons.length;
+      iconCount.innerHTML = `<span class="w-2 h-2 rounded-full bg-emerald-500"></span> ${total} Icon${total === 1 ? "" : "s"}`;
+      if (query) {
+        resultLabel.textContent = `Showing ${list.length} of ${total} icons`;
+      } else {
+        resultLabel.textContent = `All ${total} icons`;
+      }
+    }
+
+    // ——— Render ———
+    function renderIcons(icons) {
+      if (io) {
+        io.disconnect();
+        io = null;
+      }
+      iconGrid.innerHTML = "";
+      if (icons.length === 0) {
+        emptyState.classList.remove("hidden");
+        return;
+      }
+      emptyState.classList.add("hidden");
+
+      if (viewMode === "list") {
+        iconGrid.className = "flex flex-col gap-2";
+        icons.forEach((icon) => {
+          const row = document.createElement("div");
+          row.className =
+            "icon-card group flex items-center gap-4 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl px-4 py-3 cursor-pointer hover:border-indigo-400 dark:hover:border-indigo-500 hover:shadow-glow transition-all duration-200";
+          row.innerHTML = `
+            <div class="w-10 h-10 flex items-center justify-center text-slate-700 dark:text-slate-300 group-hover:text-indigo-600 dark:group-hover:text-indigo-400 shrink-0">
+              <div class="icon-mount kivex-icon kivex-icon-sm" data-name="${escapeHtml(icon.name)}"></div>
+            </div>
+            <span class="flex-1 text-sm font-medium text-slate-700 dark:text-slate-200 truncate">${escapeHtml(icon.name)}</span>
+            <span class="text-xs text-slate-400 dark:text-slate-500 opacity-0 group-hover:opacity-100 transition">Click to preview</span>
+          `;
+          const mount = row.querySelector(".icon-mount");
+          observeIcon(mount, icon.rawUrl, "kivex-icon-sm");
+          row.addEventListener("click", () => openModal(icon));
+          iconGrid.appendChild(row);
+        });
+      } else {
+        iconGrid.className =
+          "grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 gap-3 sm:gap-4";
+        icons.forEach((icon) => {
+          const card = document.createElement("div");
+          card.className =
+            "icon-card group relative bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 flex flex-col items-center justify-center cursor-pointer hover:border-indigo-400 dark:hover:border-indigo-500 hover:shadow-glow transition-all duration-200 overflow-hidden";
+          card.title = icon.name;
+          card.innerHTML = `
+            <div class="w-12 h-12 mb-3 flex items-center justify-center text-slate-700 dark:text-slate-300 group-hover:text-indigo-600 dark:group-hover:text-indigo-400 group-hover:scale-110 transition-transform duration-200">
+              <div class="icon-mount kivex-icon kivex-icon-md"></div>
+            </div>
+            <span class="w-full text-center text-xs font-medium text-slate-600 dark:text-slate-400 group-hover:text-slate-900 dark:group-hover:text-slate-100 truncate px-1">
+              ${escapeHtml(icon.name)}
+            </span>
+          `;
+          const mount = card.querySelector(".icon-mount");
+          observeIcon(mount, icon.rawUrl, "kivex-icon-md");
+          card.addEventListener("click", () => openModal(icon));
+          iconGrid.appendChild(card);
+        });
+      }
+    }
+
+    function escapeHtml(str) {
+      const div = document.createElement("div");
+      div.textContent = str;
+      return div.innerHTML;
+    }
+
+    // ——— Modal ———
+    async function openModal(icon) {
+      currentModalIcon = icon;
+      modalTitle.textContent = icon.name;
+      modalFilename.textContent = icon.fileName;
+      modalSnippet.textContent = `import { ${toPascal(icon.name)} } from 'kivex-react';\n// or use raw SVG from the library`;
+      modal.classList.remove("hidden");
+      document.body.style.overflow = "hidden";
+      await injectSvg(modalIconWrap, icon.rawUrl, "kivex-icon-xl");
+    }
+
+    function closeModal() {
+      modal.classList.add("hidden");
+      document.body.style.overflow = "";
+      currentModalIcon = null;
+      if (modalIconWrap) modalIconWrap.innerHTML = "";
+    }
+
+    function toPascal(name) {
+      return name
+        .split(/[-_]/)
+        .map((p) => p.charAt(0).toUpperCase() + p.slice(1).toLowerCase())
+        .join("");
+    }
+
+    $("modal-close").addEventListener("click", closeModal);
+    $("modal-backdrop").addEventListener("click", closeModal);
+
+    $("btn-copy-name").addEventListener("click", () => {
+      if (!currentModalIcon) return;
+      navigator.clipboard.writeText(currentModalIcon.name);
+      showToast(`Copied “${currentModalIcon.name}”`);
     });
 
-    // Clear Search
-    clearSearchBtn.addEventListener('click', () => {
-      searchInput.value = '';
-      clearSearchBtn.classList.add('hidden');
-      renderIcons(allIcons);
+    $("btn-copy-svg").addEventListener("click", async () => {
+      if (!currentModalIcon) return;
+      try {
+        const svg = await loadSvg(currentModalIcon.rawUrl);
+        // Prefer original from network cache or re-fetch raw for copy
+        const res = await fetch(currentModalIcon.rawUrl);
+        const original = await res.text();
+        await navigator.clipboard.writeText(original);
+        showToast("SVG code copied");
+      } catch {
+        showToast("Failed to fetch SVG");
+      }
+    });
+
+    $("btn-download").addEventListener("click", async () => {
+      if (!currentModalIcon) return;
+      try {
+        const res = await fetch(currentModalIcon.rawUrl);
+        const blob = await res.blob();
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = currentModalIcon.fileName;
+        a.click();
+        URL.revokeObjectURL(url);
+        showToast("Download started");
+      } catch {
+        showToast("Download failed");
+      }
+    });
+
+    $("btn-copy-snippet").addEventListener("click", () => {
+      if (!currentModalIcon) return;
+      navigator.clipboard.writeText(modalSnippet.textContent);
+      showToast("Snippet copied");
+    });
+
+    // ——— Search ———
+    searchInput.addEventListener("input", () => {
+      const q = searchInput.value.trim();
+      clearSearchBtn.classList.toggle("hidden", !q);
+      applyFilters();
+    });
+
+    clearSearchBtn.addEventListener("click", () => {
+      searchInput.value = "";
+      clearSearchBtn.classList.add("hidden");
+      applyFilters();
       searchInput.focus();
     });
 
-    // Toast Notification helper
+    $("empty-clear")?.addEventListener("click", () => {
+      searchInput.value = "";
+      clearSearchBtn.classList.add("hidden");
+      applyFilters();
+      searchInput.focus();
+    });
+
+    sortSelect.addEventListener("change", applyFilters);
+
+    // ——— View mode ———
+    function setView(mode) {
+      viewMode = mode;
+      const gridBtn = $("view-grid");
+      const listBtn = $("view-list");
+      if (mode === "grid") {
+        gridBtn.className =
+          "p-2 rounded-lg bg-white dark:bg-slate-700 text-indigo-600 dark:text-indigo-400 shadow-sm transition";
+        listBtn.className =
+          "p-2 rounded-lg text-slate-500 dark:text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 transition";
+      } else {
+        listBtn.className =
+          "p-2 rounded-lg bg-white dark:bg-slate-700 text-indigo-600 dark:text-indigo-400 shadow-sm transition";
+        gridBtn.className =
+          "p-2 rounded-lg text-slate-500 dark:text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 transition";
+      }
+      renderIcons(currentIcons);
+    }
+    $("view-grid").addEventListener("click", () => setView("grid"));
+    $("view-list").addEventListener("click", () => setView("list"));
+
+    // ——— Toast ———
+    let toastTimer;
     function showToast(message) {
       toastMessage.textContent = message;
-      toast.classList.remove('translate-y-20', 'opacity-0');
-      toast.classList.add('translate-y-0', 'opacity-100');
-
-      setTimeout(() => {
-        toast.classList.remove('translate-y-0', 'opacity-100');
-        toast.classList.add('translate-y-20', 'opacity-0');
-      }, 2000);
+      toast.classList.remove("translate-y-16", "opacity-0");
+      toast.classList.add("translate-y-0", "opacity-100");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.remove("translate-y-0", "opacity-100");
+        toast.classList.add("translate-y-16", "opacity-0");
+      }, 2200);
     }
 
-    // Initialize on page load
+    // ——— Keyboard ———
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") {
+        if (!modal.classList.contains("hidden")) closeModal();
+        else if (document.activeElement === searchInput) searchInput.blur();
+      }
+      if (e.key === "/" && document.activeElement !== searchInput && !e.ctrlKey && !e.metaKey) {
+        e.preventDefault();
+        searchInput.focus();
+      }
+    });
+
+    // Init
     fetchIcons();
   </script>
 </body>
