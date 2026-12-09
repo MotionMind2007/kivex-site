@@ -1,5 +1,5 @@
 import { ArrowUpRight, DraftBook, Code, Copy, Layers, Sparkles } from 'kivex-levelo';
-import { For, state } from 'levelojs';
+import { For, head, state } from 'levelojs';
 import { CodeBlock } from '../../components/CodeBlock/CodeBlock';
 import { FRAMEWORKS } from '../../data/frameworks';
 import {
@@ -71,6 +71,12 @@ const NAMING_EXAMPLES = [
 
 export function Docs() {
   const [sampleIcon, setSampleIcon] = state<string>('home');
+
+  head({
+    title: 'Documentation — Kivex Icons',
+    description:
+      'Learn how to install, customize, and integrate Kivex Icons into web, desktop, and mobile projects.',
+  });
 
   const activeFw = () => getActiveFramework();
   const totalIconsLabel = () => {

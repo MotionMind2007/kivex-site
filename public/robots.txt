@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://kivexicons.motionmindx.com/sitemap.xml

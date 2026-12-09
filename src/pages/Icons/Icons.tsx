@@ -1,5 +1,5 @@
 import { Copy, Download, Search, X } from 'kivex-levelo';
-import { mount, state } from 'levelojs';
+import { mount, state, head } from 'levelojs';
 import { CodeBlock } from '../../components/CodeBlock/CodeBlock';
 import { FRAMEWORKS } from '../../data/frameworks';
 import {
@@ -104,6 +104,12 @@ export function Icons(props: IconsPageProps = {}) {
   const [iconSize, setIconSize] = state<number>(24);
   const [strokeWidth, setStrokeWidth] = state<number>(2);
   const [iconColor, setIconColor] = state<string>('');
+
+  head({
+    title: 'Explore Icons — Kivex Icons',
+    description:
+      'Browse, customize, and copy 600+ lightweight, pixel-perfect vector icons. Adjust size, stroke width, and color, and grab ready-to-use snippets for every platform.',
+  });
 
   mount(() => {
     const initial = getInitialIconFromUrl(props.params?.name);

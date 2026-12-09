@@ -11,7 +11,7 @@ import {
   Terminal,
   Zap,
 } from 'kivex-levelo';
-import { For } from 'levelojs';
+import { For, head } from 'levelojs';
 import { FRAMEWORKS } from '../../data/frameworks';
 import { allIcons } from '../../service/iconStore';
 import { navigatePage } from '../../service/pageService';
@@ -105,6 +105,12 @@ const ECOSYSTEM_NOTES = [
 ];
 
 export function About() {
+  head({
+    title: 'About — Kivex Icons',
+    description:
+      'Learn about Kivex Icons by Motion Mind X — a lightweight, pixel-perfect and customizable icon library built for every platform.',
+  });
+
   const iconCountText = () => {
     const count = allIcons().length;
     return count > 0 ? `${count}+` : '600+';

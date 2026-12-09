@@ -1,11 +1,10 @@
 import { ArrowUpRight, Copy, Layers, Package } from 'kivex-levelo';
-import { For, state } from 'levelojs';
+import { For, head, state } from 'levelojs';
 import { CodeBlock } from '../../components/CodeBlock/CodeBlock';
 import { FRAMEWORKS } from '../../data/frameworks';
 import {
     copyText,
     getInstallAll,
-    setSelectedFw,
 } from '../../service/appService';
 import { navigatePage } from '../../service/pageService';
 import './Packages.css';
@@ -14,6 +13,12 @@ const GROUPS = ['all', 'web', 'mobile'];
 
 export function Packages() {
     const [activeGroup, setActiveGroup] = state<string>('all');
+
+    head({
+        title: 'Packages — Kivex Icons',
+        description:
+            'Install and use Kivex Icons across Levelo JS, React, Vue, Svelte, Solid, Core JS, React Native, and Flutter.',
+    });
 
     const getFilteredPackages = () => {
         const grp = activeGroup();
