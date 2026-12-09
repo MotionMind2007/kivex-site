@@ -1,0 +1,100 @@
+.kv-code {
+  --tok-kw: #7c3aed;
+  --tok-fn: #0284c7;
+  --tok-str: #059669;
+  --tok-num: #d97706;
+  --tok-tag: #db2777;
+  --tok-attr: #2563eb;
+  --tok-cmt: #7c7c94;
+  border: 1px solid var(--ln);
+  border-radius: 14px;
+  overflow: hidden;
+  background: var(--s);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .kv-code {
+    --tok-kw: #c084fc;
+    --tok-fn: #38bdf8;
+    --tok-str: #34d399;
+    --tok-num: #fbbf24;
+    --tok-tag: #f472b6;
+    --tok-attr: #60a5fa;
+    --tok-cmt: #7e7e99;
+  }
+}
+
+:root[data-theme="dark"] .kv-code {
+  --tok-kw: #c084fc;
+  --tok-fn: #38bdf8;
+  --tok-str: #34d399;
+  --tok-num: #fbbf24;
+  --tok-tag: #f472b6;
+  --tok-attr: #60a5fa;
+  --tok-cmt: #7e7e99;
+}
+
+.kv-codebar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 5px 6px 5px 14px;
+  font: 500 10.5px 'JetBrains Mono', monospace;
+  color: var(--mu);
+  border-bottom: 1px solid var(--ln);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.kv-codebar button {
+  padding: 6px;
+  border-radius: 8px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--mu);
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.kv-codebar button:hover {
+  background: var(--ln);
+  color: var(--tx);
+}
+
+.kv-code pre {
+  margin: 0;
+  padding: 14px 16px;
+  font-size: 13px;
+  overflow-x: auto;
+  line-height: 1.65;
+}
+
+.kv-tok-kw {
+  color: var(--tok-kw);
+  font-weight: 500;
+}
+
+.kv-tok-fn {
+  color: var(--tok-fn);
+}
+
+.kv-tok-str {
+  color: var(--tok-str);
+}
+
+.kv-tok-num {
+  color: var(--tok-num);
+}
+
+.kv-tok-tag {
+  color: var(--tok-tag);
+}
+
+.kv-tok-attr {
+  color: var(--tok-attr);
+}
+
+.kv-tok-cmt {
+  color: var(--tok-cmt);
+  font-style: italic;
+}

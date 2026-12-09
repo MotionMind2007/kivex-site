@@ -1,0 +1,20 @@
+.kv-toast {
+  position: fixed;
+  left: 50%;
+  bottom: 24px;
+  transform: translateX(-50%);
+  background: var(--tx);
+  color: var(--bg);
+  font-size: 14px;
+  font-weight: 500;
+  padding: 8px 16px;
+  border-radius: 999px;
+  pointer-events: none;
+  z-index: 70;
+  opacity: 0;
+  transition: opacity 0.18s ease;
+}
+
+.kv-toast.show {
+  opacity: 1;
+}

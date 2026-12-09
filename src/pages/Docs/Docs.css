@@ -1,0 +1,258 @@
+.kv-docs-page {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.kv-docs-hero {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding-bottom: 8px;
+}
+
+@media (min-width: 768px) {
+  .kv-docs-hero {
+    flex-direction: row;
+    align-items: flex-end;
+    justify-content: space-between;
+  }
+}
+
+.kv-docs-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--ln);
+  background: var(--c);
+  color: var(--mu);
+  font-size: 12px;
+  font-weight: 500;
+  margin-bottom: 10px;
+}
+
+.kv-docs-title {
+  margin: 0;
+  font-size: 32px;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  color: var(--tx);
+}
+
+.kv-docs-sub {
+  margin: 8px 0 0;
+  font-size: 15px;
+  max-width: 600px;
+  line-height: 1.55;
+}
+
+.kv-docs-top-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.kv-docs-panel {
+  border: 1px solid var(--ln);
+  border-radius: 16px;
+  background: var(--c);
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.kv-docs-panel-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.kv-docs-sec-head {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.kv-docs-sec-icon {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  border: 1px solid var(--ln);
+  background: var(--s);
+  color: var(--ac);
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.kv-docs-h2 {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 600;
+  color: var(--tx);
+}
+
+.kv-docs-desc {
+  margin: 4px 0 0;
+  font-size: 13px;
+}
+
+.kv-docs-fw-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.kv-docs-fw-pill {
+  padding: 6px 13px;
+  border-radius: 999px;
+  border: 1px solid var(--ln);
+  background: var(--s);
+  color: var(--mu);
+  font-size: 12.5px;
+  font-weight: 500;
+  transition: background-color 0.14s ease, color 0.14s ease, border-color 0.14s ease;
+}
+
+.kv-docs-fw-pill:hover {
+  color: var(--tx);
+  border-color: var(--ac);
+}
+
+.kv-docs-fw-pill.on {
+  background: var(--tx);
+  color: var(--bg);
+  border-color: var(--tx);
+}
+
+.kv-docs-grid-2 {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+}
+
+@media (min-width: 960px) {
+  .kv-docs-grid-2 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.kv-docs-sample-row {
+  flex: 1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.kv-docs-sample-pills {
+  display: flex;
+  gap: 6px;
+}
+
+.kv-docs-mini-btn {
+  padding: 3px 9px;
+  border-radius: 7px;
+  border: 1px solid var(--ln);
+  background: var(--s);
+  color: var(--mu);
+  font-size: 11.5px;
+}
+
+.kv-docs-mini-btn.on {
+  background: var(--ac);
+  color: #ffffff;
+  border-color: var(--ac);
+}
+
+.kv-docs-table-wrap {
+  overflow-x: auto;
+  border: 1px solid var(--ln);
+  border-radius: 12px;
+}
+
+.kv-docs-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+  text-align: left;
+}
+
+.kv-docs-table th,
+.kv-docs-table td {
+  padding: 11px 14px;
+  border-bottom: 1px solid var(--ln);
+}
+
+.kv-docs-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.kv-docs-table th {
+  background: var(--s);
+  color: var(--mu);
+  font-weight: 600;
+  font-size: 12px;
+}
+
+.kv-prop-name {
+  color: var(--ac);
+  font-weight: 500;
+}
+
+.kv-docs-naming-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 12px;
+}
+
+.kv-docs-naming-card {
+  border: 1px solid var(--ln);
+  border-radius: 12px;
+  background: var(--s);
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.kv-docs-naming-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.kv-naming-kebab {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--tx);
+}
+
+.kv-docs-copy-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 8px;
+  border-radius: 7px;
+  border: 1px solid var(--ln);
+  background: var(--c);
+  color: var(--tx);
+  font-size: 11.5px;
+}
+
+.kv-docs-copy-chip:hover {
+  border-color: var(--ac);
+}
+
+.kv-docs-naming-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-size: 11.5px;
+}

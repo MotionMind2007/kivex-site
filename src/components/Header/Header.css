@@ -1,0 +1,134 @@
+.kv-hdr {
+  position: sticky;
+  top: env(safe-area-inset-top, 0px);
+  z-index: 50;
+  background: color-mix(in srgb, var(--bg) 78%, transparent);
+  backdrop-filter: saturate(180%) blur(14px);
+  -webkit-backdrop-filter: saturate(180%) blur(14px);
+  border-bottom: 1px solid var(--ln);
+}
+
+.kv-hdr-inner {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 16px;
+  height: 64px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+body[data-p="icons"] .kv-hdr-inner {
+  max-width: 1760px;
+}
+
+.kv-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 600;
+  font-size: 17px;
+  flex-shrink: 0;
+  color: var(--tx);
+}
+
+.kv-logo {
+  width: 32px;
+  height: 32px;
+  border-radius: 10px;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  background: var(--c);
+  border: 1px solid var(--ln);
+}
+
+.kv-logo-img {
+  width: 20px;
+  height: 20px;
+  object-fit: contain;
+  display: block;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .kv-logo-img {
+    filter: invert(1);
+  }
+}
+
+:root[data-theme="dark"] .kv-logo-img {
+  filter: invert(1);
+}
+
+.kv-nav {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.kv-nav::-webkit-scrollbar {
+  display: none;
+}
+
+@media (min-width: 640px) {
+  .kv-nav {
+    margin-left: 16px;
+  }
+}
+
+.kv-nv {
+  padding: 7px 14px;
+  border-radius: 10px;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--mu);
+  white-space: nowrap;
+  transition: color 0.15s ease, background-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.kv-nv:hover {
+  color: var(--tx);
+  background: var(--s);
+}
+
+.kv-nv.on {
+  color: var(--tx);
+  background: var(--c);
+  box-shadow: 0 0 0 1px var(--ln);
+}
+
+.kv-fw-select {
+  display: none;
+  cursor: pointer;
+  color-scheme: light dark;
+}
+
+@media (min-width: 768px) {
+  .kv-fw-select {
+    display: inline-flex;
+  }
+}
+
+.kv-version {
+  display: none;
+  font-size: 12px;
+}
+
+.kv-gh-text {
+  display: none;
+}
+
+@media (min-width: 640px) {
+  .kv-version,
+  .kv-gh-text {
+    display: inline;
+  }
+}
+
+.kv-github {
+    width: 20px;
+    height: 20px;
+}

@@ -1,0 +1,209 @@
+.kv-pkg-page {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+.kv-pkg-head {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+@media (min-width: 768px) {
+  .kv-pkg-head {
+    flex-direction: row;
+    align-items: flex-end;
+    justify-content: space-between;
+  }
+}
+
+.kv-pkg-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--ln);
+  background: var(--c);
+  color: var(--mu);
+  font-size: 12px;
+  font-weight: 500;
+  margin-bottom: 10px;
+}
+
+.kv-pkg-title {
+  margin: 0;
+  font-size: 32px;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  color: var(--tx);
+}
+
+.kv-pkg-sub {
+  margin: 8px 0 0;
+  font-size: 15px;
+  max-width: 560px;
+  line-height: 1.55;
+}
+
+.kv-pkg-filters {
+  display: inline-flex;
+  gap: 8px;
+}
+
+.kv-pkg-filter-btn {
+  padding: 6px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--ln);
+  background: var(--c);
+  color: var(--mu);
+  font-size: 13px;
+  font-weight: 500;
+  text-transform: capitalize;
+  transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+.kv-pkg-filter-btn:hover {
+  color: var(--tx);
+  background: var(--s);
+}
+
+.kv-pkg-filter-btn.on {
+  background: var(--tx);
+  color: var(--bg);
+  border-color: var(--tx);
+}
+
+.kv-pkg-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 14px;
+}
+
+.kv-pkg-card {
+  border: 1px solid var(--ln);
+  border-radius: 16px;
+  background: var(--c);
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.kv-pkg-card:hover {
+  border-color: var(--ac);
+  background: var(--s);
+}
+
+.kv-pkg-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.kv-pkg-icon-box {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  border: 1px solid var(--ln);
+  background: var(--s);
+  color: var(--ac);
+  display: grid;
+  place-items: center;
+}
+
+.kv-pkg-group {
+  font-size: 11px;
+  padding: 3px 8px;
+  border-radius: 999px;
+  border: 1px solid var(--ln);
+  background: var(--bg);
+  color: var(--mu);
+  text-transform: lowercase;
+}
+
+.kv-pkg-name {
+  margin: 4px 0 0;
+  font-size: 17px;
+  font-weight: 600;
+  color: var(--tx);
+}
+
+.kv-pkg-slug {
+  font-size: 12.5px;
+}
+
+.kv-pkg-cmd-row {
+  margin-top: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 10px;
+  border-radius: 10px;
+  border: 1px solid var(--ln);
+  background: var(--bg);
+}
+
+.kv-pkg-cmd {
+  font-size: 12px;
+  color: var(--tx);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.kv-pkg-copy-btn {
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  border: 1px solid var(--ln);
+  background: var(--c);
+  color: var(--mu);
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.kv-pkg-copy-btn:hover {
+  color: var(--tx);
+  background: var(--s);
+}
+
+.kv-pkg-all-install {
+  border: 1px solid var(--ln);
+  border-radius: 16px;
+  background: var(--c);
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.kv-pkg-all-head {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+@media (min-width: 640px) {
+  .kv-pkg-all-head {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+}
+
+.kv-pkg-all-title {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--tx);
+}
+
+.kv-pkg-all-desc {
+  margin: 4px 0 0;
+  font-size: 13.5px;
+}

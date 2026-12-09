@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Kivex Icons — Kinetic Vector Exchange</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com/3.4.17"></script>
+<style>
+:root{--bg:#f8f8fb;--c:#fff;--s:#f1f1f6;--ln:#e7e7ef;--tx:#0c0c14;--mu:#6b6b80;--ac:#5b5bf5;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#09090e;--c:#101017;--s:#16161f;--ln:#25252f;--tx:#eeeef4;--mu:#9a9ab0;--ac:#8b8bff}}
+:root[data-theme="dark"]{--bg:#09090e;--c:#101017;--s:#16161f;--ln:#25252f;--tx:#eeeef4;--mu:#9a9ab0;--ac:#8b8bff}
+html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 80px);scroll-behavior:smooth}
+body{background:var(--bg);color:var(--tx);font-family:Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased;letter-spacing:-.01em}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:60}
+code,pre,.mono{font-family:'JetBrains Mono',ui-monospace,monospace;letter-spacing:0}
+.sf{background:var(--s)}.bd{border:1px solid var(--ln);background:var(--c)}.bd.rounded-xl{border-radius:16px}.bb{border-bottom:1px solid var(--ln)}.mu{color:var(--mu)}.ac{color:var(--ac)}
+.bga{background:var(--ac);color:#fff}.bgt{background:var(--tx);color:var(--bg)}
+.grad{background:linear-gradient(90deg,var(--ac),#c026d3 65%,#f97316);-webkit-background-clip:text;background-clip:text;color:transparent}
+.logo{background:linear-gradient(135deg,var(--ac),#c026d3)}
+.hdr{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;background:color-mix(in srgb,var(--bg) 78%,transparent);backdrop-filter:saturate(180%) blur(14px);border-bottom:1px solid var(--ln)}
+.nv{padding:7px 14px;border-radius:10px;font-size:14px;font-weight:500;color:var(--mu);white-space:nowrap;transition:.15s}
+.nv:hover{color:var(--tx);background:var(--s)}.nv.on{color:var(--tx);background:var(--c);box-shadow:0 0 0 1px var(--ln)}
+.btn{display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 16px;border-radius:12px;font-size:14px;font-weight:500;border:1px solid var(--ln);background:var(--c);transition:.15s;white-space:nowrap}
+.btn:hover{background:var(--s)}.btn.p{background:var(--tx);color:var(--bg);border-color:var(--tx)}.btn.p:hover{opacity:.88}
+.glow{position:absolute;inset:-60px -20px auto;height:460px;z-index:-1;pointer-events:none;background:radial-gradient(50% 60% at 50% 0,color-mix(in srgb,var(--ac) 22%,transparent),transparent 70%),radial-gradient(30% 40% at 85% 10%,color-mix(in srgb,#f97316 12%,transparent),transparent 70%)}
+.glow::after{content:"";position:absolute;inset:0;background-image:linear-gradient(var(--ln) 1px,transparent 1px),linear-gradient(90deg,var(--ln) 1px,transparent 1px);background-size:44px 44px;opacity:.5;-webkit-mask-image:radial-gradient(50% 70% at 50% 0,#000,transparent);mask-image:radial-gradient(50% 70% at 50% 0,#000,transparent)}
+.search{background:var(--c);border:1px solid var(--ln);box-shadow:0 10px 40px -16px rgba(40,40,120,.35);transition:.15s}
+.search:focus-within{border-color:var(--ac);box-shadow:0 0 0 4px color-mix(in srgb,var(--ac) 16%,transparent)}
+.k{font:500 11px 'JetBrains Mono',monospace;border:1px solid var(--ln);border-radius:6px;padding:2px 7px;color:var(--mu);background:var(--s)}
+.cell{display:flex;flex-direction:column;align-items:center;gap:12px;padding:24px 8px 14px;border-radius:16px;border:1px solid var(--ln);background:var(--c);transition:.18s}
+.cell:hover{border-color:var(--ac);transform:translateY(-2px);box-shadow:0 12px 24px -14px color-mix(in srgb,var(--ac) 55%,transparent)}
+.cell.sel{border-color:var(--ac);background:color-mix(in srgb,var(--ac) 8%,var(--c));box-shadow:0 0 0 3px color-mix(in srgb,var(--ac) 16%,transparent)}
+.cat{display:flex;justify-content:space-between;align-items:center;width:100%;padding:8px 12px;border-radius:10px;font-size:14px;font-weight:500;color:var(--mu);transition:.15s}
+.cat:hover{background:var(--s);color:var(--tx)}.cat.on{background:var(--tx);color:var(--bg)}.cat.on span{color:inherit;opacity:.65}
+.chip{padding:6px 14px;border-radius:999px;font-size:13px;font-weight:500;border:1px solid var(--ln);background:var(--c);color:var(--mu);white-space:nowrap}
+.chip.on{background:var(--tx);color:var(--bg);border-color:var(--tx)}
+.pc{background:var(--c);border:1px solid var(--ln);border-radius:22px;overflow:hidden;box-shadow:0 24px 60px -28px rgba(30,30,90,.35)}
+.dots{background-color:var(--s);background-image:radial-gradient(var(--ln) 1px,transparent 1px);background-size:16px 16px}
+.seg{display:flex;gap:2px;padding:3px;border-radius:12px;background:var(--s);border:1px solid var(--ln)}
+.seg button{flex:1;padding:6px;border-radius:9px;font-size:13px;font-weight:500;color:var(--mu)}
+.seg button.on{background:var(--c);color:var(--tx);box-shadow:0 1px 3px rgba(0,0,0,.12)}
+pre{padding:14px 16px;font-size:13px;overflow-x:auto;line-height:1.65}
+.code{border:1px solid var(--ln);border-radius:14px;overflow:hidden;background:var(--s)}
+.codebar{display:flex;justify-content:space-between;align-items:center;padding:5px 6px 5px 14px;font:500 10.5px 'JetBrains Mono',monospace;color:var(--mu);border-bottom:1px solid var(--ln);text-transform:uppercase;letter-spacing:.08em}
+.codebar button{padding:6px;border-radius:8px}.codebar button:hover{background:var(--ln);color:var(--tx)}
+input[type=range]{accent-color:var(--ac);width:100%}
+table{width:100%;border-collapse:collapse;font-size:14px}th,td{text-align:left;padding:12px 16px;border-bottom:1px solid var(--ln)}tr:last-child td{border-bottom:0}th{color:var(--mu);font-weight:500;font-size:12px;text-transform:uppercase;letter-spacing:.05em;background:var(--s)}
+@keyframes up{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+#app>*{animation:up .4s ease both}
+.gl,.gk{fill:none}.gl{stroke:var(--ln)}.gk{stroke:color-mix(in srgb,var(--ac) 55%,transparent)}
+select.btn{color:var(--tx);cursor:pointer;color-scheme:light dark}
+.igrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:12px}
+body[data-p="icons"] footer{display:none}
+body[data-p="icons"] #app,body[data-p="icons"] .hdrin{max-width:1760px}
+body[data-p="icons"] #app{padding:16px 20px}
+@media(min-width:1024px){
+body[data-p="icons"] #app{padding:16px 24px}
+.explorer{height:calc(100vh - 96px - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px));height:calc(100dvh - 96px - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px))}
+.pane{height:100%;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding-right:4px}
+.center{display:flex;flex-direction:column;height:100%;min-height:0}
+.gridwrap{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:8px 8px 24px;margin:-8px -8px 0}}
+@media(min-width:1280px){#panel{height:100%;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:2px 4px 24px 2px}}
+</style>
+</head>
+<body>
+<header class="hdr">
+  <div class="hdrin max-w-7xl mx-auto px-4 h-16 flex items-center gap-4">
+    <a href="#home" class="flex items-center gap-2.5 font-semibold text-[17px] shrink-0"><span class="logo w-8 h-8 rounded-[10px] grid place-items-center text-white" id="logo"></span>Kivex</a>
+    <nav class="flex-1 flex gap-1 overflow-x-auto sm:ml-4" id="nav" style="scrollbar-width:none"></nav>
+    <select id="fw" onchange="S.fw=this.value;go()" class="btn hidden md:inline-flex" aria-label="Framework"></select>
+    <span class="mono text-xs mu hidden sm:inline">v1.5.0</span>
+    <a href="https://github.com/MotionMind2007/Kivex-Icons" target="_blank" rel="noopener" class="btn" id="gh"></a>
+  </div>
+</header>
+<main id="app" class="max-w-7xl mx-auto px-4 py-8 min-h-[70vh]"></main>
+<footer class="bb" style="border-top:1px solid var(--ln);border-bottom:0">
+  <div class="max-w-7xl mx-auto px-4 py-8 flex flex-wrap gap-3 justify-between text-sm mu">
+    <span>© 2026 Kivex Icons · Released under the MIT license</span>
+    <span>Kivex = Kinetic Vector Exchange</span>
+  </div>
+</footer>
+<div id="toast" class="fixed left-1/2 -translate-x-1/2 bottom-6 bgt text-sm px-4 py-2 rounded-full opacity-0 transition pointer-events-none z-[70]">Copied</div>
+
+<script>
+// Demo icon set: name|category|svg inner markup (24x24 grid)
+const RAW=`home|General|<path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/>
+menu|Interface|<path d="M4 6h16M4 12h16M4 18h16"/>
+search|Interface|<circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/>
+user|General|<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/>
+settings|Interface|<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/>
+heart|General|<path d="M12 20s-8-5-8-11a4.5 4.5 0 018-2.5A4.5 4.5 0 0120 9c0 6-8 11-8 11z"/>
+star|General|<path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/>
+bell|Communication|<path d="M6 16v-5a6 6 0 0112 0v5l2 2H4z"/><path d="M10 21h4"/>
+mail|Communication|<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/>
+lock|General|<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 018 0v3"/>
+calendar|General|<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>
+clock|General|<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>
+camera|Files|<path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/>
+image|Files|<rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-9 9"/>
+download|Files|<path d="M12 3v12M7 10l5 5 5-5M4 20h16"/>
+upload|Files|<path d="M12 15V3M7 8l5-5 5 5M4 20h16"/>
+trash|Files|<path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/>
+edit|Files|<path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13 7l4 4"/>
+copy|Files|<rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 012-2h9"/>
+check|Interface|<path d="M4 12l5 5L20 6"/>
+x|Interface|<path d="M5 5l14 14M19 5L5 19"/>
+plus|Interface|<path d="M12 5v14M5 12h14"/>
+arrow-right|Interface|<path d="M4 12h16M14 6l6 6-6 6"/>
+chevron-down|Interface|<path d="M6 9l6 6 6-6"/>
+external-link|Interface|<path d="M14 4h6v6M20 4l-9 9"/><path d="M18 14v5H5V6h5"/>
+filter|Interface|<path d="M3 5h18l-7 8v6l-4-2v-4z"/>
+eye|Interface|<path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>
+grid|Interface|<rect x="4" y="4" width="7" height="7" rx="1"/><rect x="13" y="4" width="7" height="7" rx="1"/><rect x="4" y="13" width="7" height="7" rx="1"/><rect x="13" y="13" width="7" height="7" rx="1"/>
+link|Communication|<path d="M10 14a4 4 0 005.7 0l3-3a4 4 0 00-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 00-5.7 0l-3 3a4 4 0 005.7 5.7l1-1"/>
+globe|Communication|<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/>
+phone|Communication|<rect x="7" y="3" width="10" height="18" rx="2"/><path d="M11 18h2"/>
+share|Communication|<circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="6" r="2.5"/><circle cx="18" cy="18" r="2.5"/><path d="M8.2 11l7.6-4M8.2 13l7.6 4"/>
+chat|Communication|<path d="M4 5h16v11H9l-5 4z"/>
+info|General|<circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/>
+map-pin|General|<path d="M12 21s-7-6-7-11a7 7 0 0114 0c0 5-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/>
+sun|General|<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5L19 19M5 19l1.5-1.5M17.5 6.5L19 5"/>
+moon|General|<path d="M20 14A8 8 0 019.5 4 8 8 0 1020 14z"/>
+cloud|Developer|<path d="M7 18a4 4 0 01-.5-8 5.5 5.5 0 0110.7 1.5A3.3 3.3 0 0117 18z"/>
+folder|Files|<path d="M3 6h7l2 2h9v11H3z"/>
+file|Files|<path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4"/>
+code|Developer|<path d="M8 7l-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"/>
+terminal|Developer|<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 10l3 2-3 2M12 15h5"/>
+database|Developer|<ellipse cx="12" cy="6" rx="8" ry="3"/><path d="M4 6v12c0 1.7 3.6 3 8 3s8-1.3 8-3V6M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/>
+layers|Developer|<path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/>
+zap|Developer|<path d="M13 2L4 14h7l-1 8 9-12h-7z"/>
+shield|Developer|<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/>`;
+const I=RAW.split('\n').map(l=>{const [n,c,d]=l.split('|');return{n,c,d}});
+const CATS=['All',...new Set(I.map(i=>i.c))];
+const S={q:'',c:'All',size:28,sw:2,col:'',sel:null,fw:'react',grid:true};
+const sv=(d,s=24,w=2,c='currentColor')=>`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="${s}" height="${s}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round">${d}</svg>`;
+const ic=n=>sv(I.find(i=>i.n===n).d,18,2);
+const pas=n=>n.split('-').map(s=>s[0].toUpperCase()+s.slice(1)).join('');
+const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;');
+const CB=[];
+const lang=c=>/^(npm|pnpm|yarn|bun|flutter)/.test(c)?'shell':/package:/.test(c)?'dart':/^</.test(c)?'html':'js';
+const cb=c=>{CB.push(c);return `<div class="code"><div class="codebar"><span>${lang(c)}</span><button onclick="copy(CB[${CB.length-1}])" aria-label="Copy code">${ic('copy')}</button></div><pre><code>${esc(c)}</code></pre></div>`};
+const $=id=>document.getElementById(id);
+const PAGES=[['icons','Icons'],['docs','Docs'],['packages','Packages'],['changelog','Changelog'],['about','About']];
+
+function toast(t='Copied'){const e=$('toast');e.textContent=t;e.style.opacity=1;setTimeout(()=>e.style.opacity=0,1400)}
+function copy(t){const fb=()=>{const a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();try{document.execCommand('copy');toast()}catch(e){toast('Copy failed')}a.remove()};
+  try{navigator.clipboard.writeText(t).then(()=>toast(),fb)}catch(e){fb()}}
+
+const FW=[['core','Core JS','Web','kivex-icons','npm'],['react','React','Web','kivex-react','npm'],['vue','Vue','Web','kivex-vue','npm'],['svelte','Svelte','Web','kivex-svelte','npm'],['solid','Solid','Web','kivex-solid','npm'],['levelo','Levelo JS','Web','kivex-levelo','npm'],['rn','React Native','Mobile','kivex-react-native','npm'],['flutter','Flutter','Mobile','kivex_flutter','pub']].map(([id,name,g,pkg,m])=>({id,name,g,pkg,m}));
+const fw=()=>FW.find(f=>f.id===S.fw)||FW[1];
+const one=f=>f.m==='pub'?`flutter pub add ${f.pkg}`:`npm install ${f.pkg}`;
+const inst=f=>f.m==='pub'?one(f):`npm install ${f.pkg}\npnpm add ${f.pkg}\nyarn add ${f.pkg}\nbun add ${f.pkg}`;
+// NOTE: import names and props below are placeholders, verify against each package README
+function use(n,f=fw()){const N=pas(n),z=S.size,w=S.sw;
+  if(f.id==='core')return `<i data-kivex="${n}" data-size="${z}" data-stroke-width="${w}"></i>\n\n<script type="module">\n  import { replaceKivexIcons } from 'kivex-icons';\n  replaceKivexIcons();\n<\/script>`;
+  if(f.id==='flutter')return `import 'package:kivex_flutter/kivex_flutter.dart';\n\nKivexIcon.${n.replace(/-./g,m=>m[1].toUpperCase())}(size: ${z}, strokeWidth: ${w})`;
+  if(f.id==='vue')return `<script setup>\nimport { ${N} } from 'kivex-vue';\n<\/script>\n\n<template>\n  <${N} :size="${z}" :stroke-width="${w}" />\n</template>`;
+  if(f.id==='svelte')return `<script>\n  import { ${N} } from 'kivex-svelte';\n<\/script>\n\n<${N} size={${z}} strokeWidth={${w}} />`;
+  return `import { ${N} } from '${f.pkg}';\n\n<${N} size={${z}} strokeWidth={${w}} />`}
+
+let SKIP=0;
+const GP=(()=>{let g='';for(let k=0;k<=24;k++)g+=`M${k} 0V24M0 ${k}H24`;return g})();
+function grid(){
+  const q=S.q.trim().toLowerCase(),L=I.filter(i=>(S.c==='All'||i.c===S.c)&&i.n.includes(q));
+  $('count').textContent=`${L.length} icon${L.length===1?'':'s'}`;
+  $('grid').innerHTML=L.length?L.map(i=>`<button class="cell ${i.n===S.sel?'sel':''}" data-n="${i.n}" onclick="pick('${i.n}')" title="${i.n}">${sv(i.d,S.size,S.sw,S.col||'currentColor')}<span class="text-[11px] mu truncate max-w-full">${i.n}</span></button>`).join(''):`<div class="col-span-full text-center py-20 mu"><div class="text-lg font-semibold" style="color:var(--tx)">No icons found</div><div class="text-sm mt-1">Nothing matches “${esc(S.q)}”. Try “arrow” or “file”.</div></div>`;
+  panel()}
+function panel(){const i=I.find(x=>x.n===S.sel),el=$('panel');
+  el.classList.toggle('max-xl:hidden',!i);
+  if(!i){el.innerHTML=`<div class="pc dots grid place-items-center text-center px-8 py-24 xl:h-full"><div>
+    <svg viewBox="0 0 24 24" width="180" height="180" class="mx-auto" style="background:var(--c);border-radius:12px;box-shadow:0 0 0 1px var(--ln)"><path class="gl" stroke-width=".06" d="${GP}"/><path class="gk" stroke-width=".12" d="M2 0V24M22 0V24M0 2H24M0 22H24M12 0V24M0 12H24"/><circle class="gk" cx="12" cy="12" r="10" stroke-width=".12"/></svg>
+    <div class="font-semibold text-lg mt-6">Select an icon</div><p class="mu text-sm mt-2 max-w-[260px] mx-auto leading-relaxed">Click any icon to see its pixel grid, sizes and ready-to-copy code for all 8 packages.</p></div></div>`;return}
+  const f=fw(),col=S.col||'currentColor';
+  el.innerHTML=`<div class="pc">
+  <div class="relative flex flex-col items-center dots py-9">
+    <svg viewBox="0 0 24 24" style="width:min(300px,72vw);aspect-ratio:1;background:var(--c);border-radius:12px;box-shadow:0 0 0 1px var(--ln)">
+      ${S.grid?`<path class="gl" stroke-width=".06" d="${GP}"/><path class="gk" stroke-width=".12" d="M2 0V24M22 0V24M0 2H24M0 22H24M12 0V24M0 12H24"/><rect class="gk" x="2" y="2" width="20" height="20" rx="1" stroke-width=".12"/><circle class="gk" cx="12" cy="12" r="10" stroke-width=".12"/>`:''}
+      <g fill="none" stroke="${col}" stroke-width="${S.sw}" stroke-linecap="round" stroke-linejoin="round">${i.d}</g>
+    </svg>
+    <div class="text-[11px] mu mono mt-3">24 × 24 grid · 2px padding · stroke ${S.sw}</div>
+    <button class="chip absolute top-3 left-3" onclick="S.grid=!S.grid;panel()">${S.grid?'Hide':'Show'} grid</button>
+    <button class="absolute top-3 right-3 btn !h-8 !px-2" onclick="unpick()" aria-label="Close">${ic('x')}</button>
+  </div>
+  <div class="p-5 space-y-5">
+    <div><div class="font-semibold text-xl leading-tight">${i.n}</div><div class="text-xs mu mt-1">${i.c} · kivex-icons</div></div>
+    <div class="flex gap-2"><button class="btn p flex-1 justify-center" onclick="copy(sv(I.find(x=>x.n==='${i.n}').d,${S.size},${S.sw},'${S.col||'currentColor'}'))">${ic('copy')}Copy SVG</button><button class="btn" onclick="dl('${i.n}')">${ic('download')}SVG</button><button class="btn" onclick="copy(location.href)">${ic('link')}Link</button></div>
+    <div class="sf rounded-xl p-4 flex items-end justify-around">${[16,24,32,48].map(z=>`<div class="flex flex-col items-center gap-2">${sv(i.d,z,S.sw,col)}<span class="text-[10px] mu mono">${z}px</span></div>`).join('')}</div>
+    <div><div class="text-xs mu uppercase tracking-wider mb-2 font-medium">Framework</div>
+    ${['Web','Mobile'].map(g=>`<div class="flex items-center gap-1.5 flex-wrap mb-2"><span class="text-[11px] mu w-12">${g}</span>${FW.filter(x=>x.g===g).map(x=>`<button class="chip !px-2.5 !py-1 ${x.id===S.fw?'on':''}" onclick="S.fw='${x.id}';$('fw').value='${x.id}';panel()">${x.name}</button>`).join('')}</div>`).join('')}</div>
+    <div class="text-xs mu uppercase tracking-wider font-medium">Install</div>${cb(one(f))}
+    <div class="text-xs mu uppercase tracking-wider font-medium">Usage</div>${cb(use(i.n))}
+  </div></div>`}
+function setUrl(id){const u='#icons'+(id?'?id='+id:'');try{history.replaceState(null,'',u)}catch(e){SKIP=1;location.hash=u.slice(1)}}
+function mark(n){document.querySelectorAll('.cell.sel').forEach(e=>e.classList.remove('sel'));const c=n&&document.querySelector(`.cell[data-n="${n}"]`);if(c)c.classList.add('sel')}
+function pick(n){S.sel=n;mark(n);setUrl(n);panel();$('panel').scrollTop=0}
+function unpick(){S.sel=null;mark(null);setUrl('');panel()}
+function dl(n){const i=I.find(x=>x.n===n),b=new Blob([sv(i.d,S.size,S.sw,S.col||'currentColor')],{type:'image/svg+xml'}),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=n+'.svg';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),500)}
+
+const P={};
+const SHOW=['home','search','user','settings','heart','star','bell','mail','lock','calendar','camera','image','download','code','terminal','database','layers','zap','shield','globe'];
+P.home=()=>`
+<section class="relative text-center pt-10 pb-16" style="isolation:isolate">
+  <div class="glow"></div>
+  <a href="#changelog" class="inline-flex items-center gap-2 text-xs font-medium bd rounded-full pl-1 pr-3 py-1 mb-7"><span class="bga rounded-full px-2.5 py-1">New</span>Kivex 1.5.0 is out ${ic('arrow-right')}</a>
+  <h1 class="text-[40px] sm:text-7xl font-bold tracking-tight leading-[1.04]">Beautiful icons,<br><span class="grad">built for every platform.</span></h1>
+  <p class="mu mt-6 max-w-2xl mx-auto text-base sm:text-lg leading-relaxed">Kivex is an open-source icon library with 300+ lightweight, pixel-perfect SVG icons for web, mobile and desktop. One icon set, 8 packages.</p>
+  <div class="mt-9 flex flex-wrap gap-3 justify-center">
+    <a href="#icons" class="btn p !h-12 !px-6 !text-[15px]">Browse icons ${ic('arrow-right')}</a>
+    <button onclick="copy('npm install kivex-icons')" class="btn !h-12 mono !text-[13px]">$ npm install kivex-icons ${ic('copy')}</button>
+  </div>
+  <div class="mt-14 grid grid-cols-5 sm:grid-cols-10 gap-3 max-w-4xl mx-auto">${SHOW.map(n=>`<button class="cell !p-4" onclick="location.hash='icons?id=${n}'" title="${n}">${sv(I.find(i=>i.n===n).d,26,2)}</button>`).join('')}</div>
+  <a href="#icons" class="inline-flex items-center gap-1 mt-7 text-sm font-medium ac">Explore all icons ${ic('arrow-right')}</a>
+</section>
+<section class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4 py-8">
+${[['zap','Lightweight','Every icon is a few hundred bytes of clean SVG, and tree-shaking keeps your bundle small.'],['grid','Pixel-perfect','Drawn on a 24px grid with consistent stroke, padding and rounded joins.'],['layers','8 packages','Core JS, React, Vue, Svelte, Solid, Levelo, React Native and Flutter.'],['settings','Customizable','Change size, stroke width and color with simple props.']].map(([i,t,d])=>`<div class="bd rounded-2xl p-6"><span class="logo w-10 h-10 rounded-xl grid place-items-center text-white">${ic(i)}</span><div class="font-semibold text-lg mt-5">${t}</div><p class="text-sm mu mt-2 leading-relaxed">${d}</p></div>`).join('')}
+</section>
+<section class="py-14">
+  <div class="text-center mb-10"><h2 class="text-3xl sm:text-4xl font-bold tracking-tight">One icon set. Every framework.</h2><p class="mu mt-3">Pick your stack and install in seconds.</p></div>
+  <div class="grid grid-cols-2 md:grid-cols-4 gap-4">${FW.map(x=>`<button class="bd rounded-2xl p-5 text-left hover:border-[var(--ac)] transition" onclick="S.fw='${x.id}';location.hash='docs'"><div class="flex justify-between items-start"><b>${x.name}</b><span class="text-[11px] mu">${x.g}</span></div><div class="mono text-xs mu mt-3 truncate">${x.pkg}</div></button>`).join('')}</div>
+</section>
+<section class="py-14 grid lg:grid-cols-2 gap-10 items-center">
+  <div><h2 class="text-3xl sm:text-4xl font-bold tracking-tight">Up and running in a minute.</h2><p class="mu mt-4 leading-relaxed">Install the package for your framework, import an icon and ship. Everything is typed, tree-shakeable and themeable.</p><div class="mt-6">${fchips()}</div></div>
+  <div class="space-y-3">${cb(inst(fw()))}${cb(use('home'))}</div>
+</section>
+<section class="my-10 rounded-3xl p-10 sm:p-14 text-center text-white" style="background:linear-gradient(135deg,var(--ac),#c026d3 70%,#f97316)">
+  <h2 class="text-3xl sm:text-4xl font-bold tracking-tight">Find the icon you need.</h2><p class="mt-3 opacity-90">Search the full library, preview it on the pixel grid and copy the code.</p>
+  <div class="mt-7 flex flex-wrap gap-3 justify-center"><a href="#icons" class="btn !h-12 !px-6 !text-[15px] !bg-white !text-black !border-white">Browse icons</a><a href="#docs" class="btn !h-12 !px-6 !text-[15px] !bg-transparent !text-white !border-white/50">Read the docs</a></div>
+</section>`;
+
+P.icons=()=>`
+<div class="explorer grid lg:grid-cols-[220px_1fr] xl:grid-cols-[220px_1fr_430px] gap-5 lg:gap-6">
+  <aside class="pane space-y-4 max-lg:hidden">
+    <div><div class="text-xs mu uppercase tracking-wider mb-2 px-3 font-medium">Categories</div><div class="space-y-0.5">${CATS.map(c=>`<button class="cat ${c===S.c?'on':''}" onclick="S.c='${c}';go()"><span style="color:inherit">${c}</span><span class="text-xs">${c==='All'?I.length:I.filter(i=>i.c===c).length}</span></button>`).join('')}</div></div>
+    <div class="bd rounded-2xl p-4 space-y-4 text-sm">
+      <div class="text-xs mu uppercase tracking-wider font-medium">Customize</div>
+      <label class="block"><span class="flex justify-between mb-1.5"><span>Size</span><b class="mono text-xs">${S.size}px</b></span><input type="range" min="16" max="48" value="${S.size}" oninput="S.size=+this.value;grid();this.previousElementSibling.lastChild.textContent=S.size+'px'"></label>
+      <label class="block"><span class="flex justify-between mb-1.5"><span>Stroke</span><b class="mono text-xs">${S.sw}</b></span><input type="range" min="1" max="3" step=".25" value="${S.sw}" oninput="S.sw=+this.value;grid();this.previousElementSibling.lastChild.textContent=S.sw"></label>
+      <div class="flex items-center justify-between"><span>Color</span><span class="flex items-center gap-2"><input type="color" value="${S.col||'#5b5bf5'}" oninput="S.col=this.value;grid()" class="w-8 h-8 rounded-lg bg-transparent cursor-pointer"><button class="chip" onclick="S.col='';go()">Reset</button></span></div>
+    </div>
+  </aside>
+  <section class="center">
+    <label class="search flex items-center gap-3 px-4 h-12 rounded-2xl mb-3"><span class="mu">${ic('search')}</span><input id="q" oninput="S.q=this.value;grid()" placeholder="Search ${I.length} icons…" class="bg-transparent outline-none flex-1 text-[15px]" value="${esc(S.q)}" autocomplete="off"><span id="count" class="text-xs mu whitespace-nowrap"></span><span class="k hidden sm:inline">/</span></label>
+    <div class="lg:hidden flex gap-2 overflow-x-auto pb-3" style="scrollbar-width:none">${CATS.map(c=>`<button class="chip ${c===S.c?'on':''}" onclick="S.c='${c}';go()">${c}</button>`).join('')}</div>
+    <div class="gridwrap"><div id="grid" class="igrid"></div></div>
+  </section>
+  <aside id="panel" class="max-xl:fixed max-xl:inset-x-0 max-xl:bottom-0 max-xl:z-40 max-xl:p-3 max-xl:max-h-[88vh] max-xl:overflow-y-auto max-xl:hidden"></aside>
+</div>`;
+
+const fchips=()=>`<div class="flex flex-wrap gap-2">${FW.map(x=>`<button class="chip ${x.id===S.fw?'on':''}" onclick="S.fw='${x.id}';go()">${x.name}</button>`).join('')}</div>`;
+P.docs=()=>{const f=fw();return `
+<div class="max-w-3xl">
+  <h1 class="text-3xl font-bold tracking-tight">Documentation</h1>
+  <p class="mu mt-2">Pick your framework and the whole page adapts. Kivex ships 8 packages that share one icon set.</p>
+  <div class="mt-6">${fchips()}</div>
+  <h2 id="d-install" class="text-xl font-semibold mt-12 mb-4">Installation · ${f.name}</h2>
+  ${cb(inst(f))}
+  <h2 id="d-usage" class="text-xl font-semibold mt-12 mb-4">Usage · ${f.name}</h2>
+  <p class="mu mb-3 text-sm">${f.id==='core'?'Add an <code>&lt;i&gt;</code> tag with a <code>data-kivex</code> attribute, then call <code>replaceKivexIcons()</code>.':'Import an icon as a component and pass size, stroke width and color as props.'}</p>
+  ${cb(use('home',f))}
+  <h2 id="d-props" class="text-xl font-semibold mt-12 mb-4">Props</h2>
+  <div class="bd rounded-xl overflow-x-auto"><table><tr><th>Prop</th><th>Type</th><th>Default</th><th>Description</th></tr>
+  ${[['size','number','24','Width and height in px'],['strokeWidth','number','2','Line thickness'],['color','string','currentColor','Stroke color'],['className','string','—','Extra CSS classes']].map(r=>`<tr><td class="mono">${r[0]}</td><td class="mono mu">${r[1]}</td><td class="mono mu">${r[2]}</td><td>${r[3]}</td></tr>`).join('')}</table></div>
+  <h2 id="d-all" class="text-xl font-semibold mt-12 mb-4">All frameworks</h2>
+  <div class="grid sm:grid-cols-2 gap-3">${FW.map(x=>`<button class="bd rounded-2xl p-4 text-left hover:border-[var(--ac)] transition" onclick="S.fw='${x.id}';go();scrollTo(0,0)"><div class="flex justify-between"><b>${x.name}</b><span class="text-[11px] mu">${x.g}</span></div><div class="mono text-xs mu mt-1">${x.pkg}</div></button>`).join('')}</div>
+  <h2 id="d-tree" class="text-xl font-semibold mt-12 mb-4">Tree-shaking</h2>
+  <p class="mu text-sm">Only the icons you import end up in your final bundle, so your app stays small no matter how large the library grows.</p>
+</div>`};
+
+P.packages=()=>`
+<h1 class="text-3xl font-bold tracking-tight">Packages</h1>
+<p class="mu mt-2">One icon set, 8 packages. Pick the one that matches your stack.</p>
+${['Web','Mobile'].map(g=>`<h2 class="text-xs mu uppercase tracking-wider font-medium mt-10 mb-3">${g}</h2>
+<div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">${FW.filter(x=>x.g===g).map(x=>`<div class="bd rounded-2xl p-5 flex flex-col gap-4">
+  <div class="flex items-start justify-between"><div><div class="font-semibold">${x.name}</div><div class="mono text-xs mu mt-1">${x.pkg}</div></div><span class="mono text-xs bd rounded-md px-2 py-0.5">1.5.0</span></div>
+  <button class="mono text-xs sf rounded-lg px-3 py-2.5 flex justify-between items-center gap-2" onclick="copy('${one(x)}')"><span class="truncate">${one(x)}</span>${ic('copy')}</button>
+  <div class="flex gap-2"><a class="btn !h-9 flex-1 justify-center" href="${x.m==='pub'?'https://pub.dev/packages/':'https://www.npmjs.com/package/'}${x.pkg}" target="_blank" rel="noopener">${x.m==='pub'?'pub.dev':'npm'} ${ic('external-link')}</a><button class="btn p !h-9 flex-1 justify-center" onclick="S.fw='${x.id}';location.hash='docs'">Docs</button></div>
+</div>`).join('')}</div>`).join('')}`;
+
+P.changelog=()=>`
+<div class="max-w-3xl">
+<h1 class="text-3xl font-bold tracking-tight">Changelog</h1>
+<p class="mu mt-2 mb-8">What’s new in every release.</p>
+${[['1.5.0','Oct 2026','Latest',['Added 18 new icons across Interface and Developer categories','New dynamic stroke API for all framework packages','Improved Flutter rendering on Web and Desktop']],['1.4.0','Aug 2026','',['107 new icons, bringing the total to 309','Added Levelo JS and Vue packages','Smaller bundle size through better tree-shaking']],['1.3.0','Jun 2026','',['Official Flutter package released on pub.dev','Added data-color attribute for vanilla usage','Fixed stroke clipping on small sizes']]].map(([v,d,t,l])=>`
+<div class="flex gap-5 pb-8 mb-8 bb"><div class="w-24 shrink-0"><div class="font-semibold mono">${v}</div><div class="text-xs mu">${d}</div>${t?`<span class="text-[11px] bga rounded-full px-2 py-0.5 inline-block mt-2">${t}</span>`:''}</div>
+<ul class="space-y-2 text-sm">${l.map(x=>`<li class="flex gap-2"><span class="ac mt-0.5">${ic('check')}</span>${x}</li>`).join('')}</ul></div>`).join('')}
+</div>`;
+
+P.about=()=>`
+<div class="max-w-3xl">
+<h1 class="text-3xl font-bold tracking-tight">About Kivex</h1>
+<p class="mu mt-3 leading-relaxed">Kivex stands for Kinetic Vector Exchange: a multi-platform icon library built around one idea, that the same crisp icon should look identical on the web, on mobile and on the desktop. It is open source, free for personal and commercial use, and maintained by a small team of contributors.</p>
+<h2 class="text-xl font-semibold mt-10 mb-4">Principles</h2>
+<div class="grid sm:grid-cols-3 gap-3">
+${[['zap','Lightweight','Every icon is a few hundred bytes of clean SVG.'],['grid','Pixel-perfect','Drawn on a 24px grid with consistent optical weight.'],['layers','Everywhere','Core JS, React, Vue, Svelte, Solid, Levelo and Flutter.']].map(([i,t,d])=>`<div class="bd rounded-xl p-4"><span class="ac">${ic(i)}</span><div class="font-semibold mt-3">${t}</div><p class="text-sm mu mt-1">${d}</p></div>`).join('')}</div>
+<h2 class="text-xl font-semibold mt-10 mb-4">Contributors</h2>
+<div class="flex flex-wrap gap-3">${[['MotionMind2007','Creator'],['Joseph4sure','Contributor']].map(([n,r])=>`<div class="bd rounded-xl px-4 py-3 flex items-center gap-3"><span class="sf w-9 h-9 rounded-full grid place-items-center ac">${ic('user')}</span><div><div class="text-sm font-medium">${n}</div><div class="text-xs mu">${r}</div></div></div>`).join('')}</div>
+<h2 id="d-contributing" class="text-xl font-semibold mt-12 mb-4">Contributing</h2>
+<p class="mu text-sm leading-relaxed">Found a missing icon? Open an issue or send a pull request on GitHub. Please keep new icons on a 24px grid with a 2px default stroke and rounded caps and joins.</p>
+<a href="https://github.com/MotionMind2007/Kivex-Icons" target="_blank" rel="noopener" class="bgt inline-flex items-center gap-2 rounded-lg px-4 py-2 text-sm mt-4">View on GitHub ${ic('external-link')}</a>
+</div>`;
+
+function go(){
+  CB.length=0;
+  const [r,qs='']=location.hash.slice(1).split('?');
+  const h=P[r]?r:'home';
+  if(h==='icons'){const id=new URLSearchParams(qs).get('id');S.sel=I.some(i=>i.n===id)?id:null}
+  document.body.dataset.p=h;$('fw').value=S.fw;
+  $('app').innerHTML=h==='docs'?`<div class="grid lg:grid-cols-[1fr_200px] gap-12">${P.docs()}<aside class="hidden lg:block"><div class="sticky text-sm" style="top:calc(env(safe-area-inset-top,0px) + 88px)"><div class="text-xs mu uppercase tracking-wider mb-3 font-medium">On this page</div><div id="toc" class="space-y-1"></div></div></aside></div>`:P[h]();
+  $('nav').innerHTML=PAGES.map(([k,t])=>`<a href="#${k}" class="nv ${k===h?'on':''}">${t}</a>`).join('');
+  if(h==='icons'){grid();const c=document.querySelector('.cell.sel');if(c)c.scrollIntoView({block:'center'})}
+  if(h==='docs')$('toc').innerHTML=[...document.querySelectorAll('#app h2')].map(e=>`<button class="block mu hover:text-[var(--tx)] text-left py-1" onclick="document.getElementById('${e.id}').scrollIntoView({behavior:'smooth'})">${e.textContent}</button>`).join('');
+}
+addEventListener('keydown',e=>{const q=$('q');if(e.key==='/'&&q&&document.activeElement!==q){e.preventDefault();q.focus()}});
+$('logo').innerHTML=sv('<path d="M5 4v16M19 4l-8 8 8 8M5 12h6"/>',16,2.4,'currentColor');
+$('fw').innerHTML=FW.map(f=>`<option value="${f.id}">${f.name}</option>`).join('');
+$('gh').innerHTML=ic('code')+'<span class="hidden sm:inline">GitHub</span>';
+addEventListener('hashchange',()=>{if(SKIP){SKIP=0;return}go();scrollTo(0,0)});
+go();
+</script>
+</body>
+</html>

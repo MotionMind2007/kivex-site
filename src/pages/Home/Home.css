@@ -1,0 +1,331 @@
+.kv-hero {
+  position: relative;
+  text-align: center;
+  padding: 40px 0 64px;
+  isolation: isolate;
+}
+
+.kv-glow {
+  position: absolute;
+  inset: -60px -20px auto;
+  height: 460px;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(50% 60% at 50% 0, color-mix(in srgb, var(--ac) 22%, transparent), transparent 70%),
+    radial-gradient(30% 40% at 85% 10%, color-mix(in srgb, #f97316 12%, transparent), transparent 70%);
+}
+
+.kv-glow::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(var(--ln) 1px, transparent 1px),
+    linear-gradient(90deg, var(--ln) 1px, transparent 1px);
+  background-size: 44px 44px;
+  opacity: 0.5;
+  -webkit-mask-image: radial-gradient(50% 70% at 50% 0, #000, transparent);
+  mask-image: radial-gradient(50% 70% at 50% 0, #000, transparent);
+}
+
+.kv-pill-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  font-weight: 500;
+  border: 1px solid var(--ln);
+  background: var(--c);
+  border-radius: 999px;
+  padding: 4px 12px 4px 4px;
+  margin-bottom: 28px;
+}
+
+.kv-pill-tag {
+  background: var(--ac);
+  color: #ffffff;
+  border-radius: 999px;
+  padding: 3px 10px;
+}
+
+.kv-hero-title {
+  margin: 0;
+  font-size: 40px;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  line-height: 1.05;
+}
+
+@media (min-width: 640px) {
+  .kv-hero-title {
+    font-size: 68px;
+  }
+}
+
+.kv-grad {
+  background: linear-gradient(90deg, var(--ac), #c026d3 65%, #f97316);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.kv-hero-sub {
+  margin: 24px auto 0;
+  max-width: 672px;
+  color: var(--mu);
+  font-size: 16px;
+  line-height: 1.65;
+}
+
+@media (min-width: 640px) {
+  .kv-hero-sub {
+    font-size: 18px;
+  }
+}
+
+.kv-hero-actions {
+  margin-top: 36px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  justify-content: center;
+}
+
+.kv-btn-lg {
+  height: 48px;
+  padding: 0 24px;
+  font-size: 15px;
+}
+
+.kv-btn-cmd {
+  height: 48px;
+  font-size: 13px;
+}
+
+/* শোকেস আইকন গ্রিড */
+.kv-showcase-grid {
+  margin: 56px auto 0;
+  max-width: 896px;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 12px;
+}
+
+@media (min-width: 640px) {
+  .kv-showcase-grid {
+    grid-template-columns: repeat(10, minmax(0, 1fr));
+  }
+}
+
+.kv-showcase-cell {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  border-radius: 16px;
+  border: 1px solid var(--ln);
+  background: var(--c);
+  color: var(--tx);
+  transition: border-color 0.18s ease, transform 0.18s ease, box-shadow 0.18s ease;
+}
+
+.kv-showcase-cell:hover {
+  border-color: var(--ac);
+  transform: translateY(-2px);
+  box-shadow: 0 12px 24px -14px color-mix(in srgb, var(--ac) 55%, transparent);
+}
+
+.kv-explore-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 28px;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--ac);
+}
+
+/* ফিচার কার্ড */
+.kv-features {
+  display: grid;
+  gap: 16px;
+  padding: 32px 0;
+}
+
+@media (min-width: 640px) {
+  .kv-features {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1024px) {
+  .kv-features {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+.kv-card {
+  border: 1px solid var(--ln);
+  background: var(--c);
+  border-radius: 16px;
+  padding: 24px;
+}
+
+.kv-feature-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+  color: #ffffff;
+  background: linear-gradient(135deg, var(--ac), #c026d3);
+}
+
+.kv-card-title {
+  font-weight: 600;
+  font-size: 18px;
+  margin-top: 20px;
+}
+
+.kv-card-desc {
+  margin: 8px 0 0;
+  font-size: 14px;
+  color: var(--mu);
+  line-height: 1.6;
+}
+
+/* ফ্রেমওয়ার্ক গ্রিড */
+.kv-section {
+  padding: 56px 0;
+}
+
+.kv-section-head {
+  text-align: center;
+  margin-bottom: 40px;
+}
+
+.kv-h2 {
+  margin: 0;
+  font-size: 30px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+@media (min-width: 640px) {
+  .kv-h2 {
+    font-size: 36px;
+  }
+}
+
+.kv-fw-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+@media (min-width: 768px) {
+  .kv-fw-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+.kv-fw-card {
+  border: 1px solid var(--ln);
+  background: var(--c);
+  border-radius: 16px;
+  padding: 20px;
+  text-align: left;
+  transition: border-color 0.15s ease;
+}
+
+.kv-fw-card:hover {
+  border-color: var(--ac);
+}
+
+.kv-fw-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+}
+
+/* কুইক স্টার্ট */
+.kv-quickstart {
+  padding: 56px 0;
+  display: grid;
+  gap: 40px;
+  align-items: center;
+}
+
+@media (min-width: 1024px) {
+  .kv-quickstart {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.kv-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 24px;
+}
+
+.kv-chip {
+  padding: 6px 14px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 500;
+  border: 1px solid var(--ln);
+  background: var(--c);
+  color: var(--mu);
+  white-space: nowrap;
+  transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+.kv-chip.on {
+  background: var(--tx);
+  color: var(--bg);
+  border-color: var(--tx);
+}
+
+.kv-code-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* বটম CTA ব্যানার */
+.kv-cta {
+  margin: 40px 0;
+  border-radius: 24px;
+  padding: 40px 24px;
+  text-align: center;
+  color: #ffffff;
+  background: linear-gradient(135deg, var(--ac), #c026d3 70%, #f97316);
+}
+
+@media (min-width: 640px) {
+  .kv-cta {
+    padding: 56px;
+  }
+}
+
+.kv-cta-actions {
+  margin-top: 28px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  justify-content: center;
+}
+
+.kv-cta-white {
+  background: #ffffff;
+  color: #000000;
+  border-color: #ffffff;
+}
+
+.kv-cta-outline {
+  background: transparent;
+  color: #ffffff;
+  border-color: rgba(255, 255, 255, 0.5);
+}

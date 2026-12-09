@@ -1,0 +1,349 @@
+.kv-about-page {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+.kv-about-hero {
+  border: 1px solid var(--ln);
+  border-radius: 18px;
+  background: var(--c);
+  padding: 28px 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 14px;
+}
+
+@media (min-width: 768px) {
+  .kv-about-hero {
+    padding: 36px 32px;
+  }
+}
+
+.kv-about-hero-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.kv-about-brand-lockup {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.kv-about-logo-img {
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  padding: 8px;
+  border: 1px solid var(--ln);
+  background: var(--s);
+  object-fit: contain;
+  flex-shrink: 0;
+}
+
+.kv-about-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--ln);
+  background: var(--s);
+  color: var(--tx);
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.kv-about-brand-sub {
+  margin-top: 4px;
+  font-size: 12px;
+}
+
+.kv-about-title {
+  margin: 0;
+  font-size: 26px;
+  line-height: 1.22;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  color: var(--tx);
+  max-width: 760px;
+}
+
+@media (min-width: 768px) {
+  .kv-about-title {
+    font-size: 34px;
+  }
+}
+
+.kv-about-sub {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.65;
+  max-width: 720px;
+}
+
+.kv-about-actions {
+  margin-top: 4px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.kv-about-stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+  gap: 14px;
+}
+
+.kv-about-stat-card {
+  border: 1px solid var(--ln);
+  border-radius: 16px;
+  background: var(--c);
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.kv-about-stat-val {
+  font-size: 26px;
+  font-weight: 700;
+  color: var(--tx);
+}
+
+.kv-about-stat-label {
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--tx);
+}
+
+.kv-about-stat-note {
+  font-size: 12px;
+}
+
+.kv-about-section {
+  border: 1px solid var(--ln);
+  border-radius: 18px;
+  background: var(--c);
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.kv-about-sec-head {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.kv-about-sec-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  border: 1px solid var(--ln);
+  background: var(--s);
+  color: var(--ac);
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.kv-about-h2 {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--tx);
+}
+
+.kv-about-desc {
+  margin: 4px 0 0;
+  font-size: 13.5px;
+}
+
+.kv-about-mission-box {
+  border: 1px solid var(--ln);
+  border-radius: 14px;
+  background: var(--s);
+  padding: 16px 18px;
+}
+
+.kv-about-mission-text {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.65;
+  color: var(--tx);
+}
+
+.kv-about-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 14px;
+}
+
+.kv-about-grid-3 {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  gap: 14px;
+}
+
+.kv-about-card {
+  border: 1px solid var(--ln);
+  border-radius: 14px;
+  background: var(--s);
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.kv-about-card-top {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.kv-about-card-icon {
+  color: var(--ac);
+  flex-shrink: 0;
+}
+
+.kv-about-card-title {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--tx);
+}
+
+.kv-about-card-desc {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.55;
+}
+
+.kv-about-pkg-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 12px;
+}
+
+.kv-about-pkg-item {
+  border: 1px solid var(--ln);
+  border-radius: 12px;
+  background: var(--s);
+  padding: 12px 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.kv-about-pkg-name {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--tx);
+}
+
+.kv-about-pkg-slug {
+  font-size: 11.5px;
+  margin-top: 2px;
+}
+
+.kv-about-pkg-badge {
+  font-size: 11px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  border: 1px solid var(--ln);
+  background: var(--c);
+  color: var(--mu);
+}
+
+.kv-about-roadmap {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  gap: 14px;
+}
+
+.kv-about-step-card {
+  border: 1px solid var(--ln);
+  border-radius: 14px;
+  background: var(--s);
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.kv-about-step-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.kv-about-step-phase {
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--ac);
+}
+
+.kv-about-step-status {
+  font-size: 11px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  border: 1px solid var(--ln);
+  background: var(--c);
+  color: var(--mu);
+}
+
+.kv-about-footer-cta {
+  border: 1px solid var(--ln);
+  border-radius: 18px;
+  background: var(--c);
+  padding: 20px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+@media (min-width: 768px) {
+  .kv-about-footer-cta {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+}
+
+.kv-about-footer-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.kv-about-mini-logo {
+  width: 34px;
+  height: 34px;
+  border-radius: 9px;
+  padding: 6px;
+  border: 1px solid var(--ln);
+  background: var(--s);
+  object-fit: contain;
+  flex-shrink: 0;
+}
+
+.kv-about-footer-title {
+  font-size: 14.5px;
+  font-weight: 600;
+  color: var(--tx);
+}
+
+.kv-about-footer-sub {
+  font-size: 12.5px;
+  margin-top: 2px;
+}

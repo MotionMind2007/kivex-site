@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kivex Icons – Open-source SVG icon library</title>
+<meta name="description" content="Kivex (Kinetic Vector Exchange) is a pixel-perfect, open-source SVG icon ecosystem for Web, Mobile and Desktop.">
+<link rel="icon" href="https://raw.githubusercontent.com/MotionMind2007/Kivex/main/assets/kivex-logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fff;--soft:#f6f7fb;--line:#e6e8f0;--ink:#0f172a;--mut:#5b6478;--brand:#4f46e5;--brand2:#7c3aed;--brandsoft:#eef0ff;--code:#0f172a;--r:14px}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{font-family:Inter,system-ui,sans-serif;color:var(--ink);background:var(--bg);line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1180px;margin:auto;padding:0 20px}
+nav{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.85);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:19px;letter-spacing:-.02em}
+.logo img{width:30px;height:30px;border-radius:8px}
+.links{display:flex;gap:6px;align-items:center}
+.links a{padding:8px 12px;border-radius:8px;font-size:14px;font-weight:500;color:var(--mut)}
+.links a:hover{background:var(--soft);color:var(--ink)}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:11px 18px;border-radius:10px;font-weight:600;font-size:14px;border:1px solid var(--line);background:#fff;cursor:pointer;font-family:inherit;color:var(--ink);transition:.15s}
+.btn:hover{border-color:#c7cbe0;transform:translateY(-1px)}
+.btn.p{background:linear-gradient(135deg,var(--brand),var(--brand2));color:#fff;border:0;box-shadow:0 6px 18px rgba(79,70,229,.3)}
+.hero{padding:84px 0 56px;text-align:center;background:radial-gradient(900px 340px at 50% -80px,#e9e8ff,transparent),linear-gradient(#fff,var(--soft))}
+.badge{display:inline-flex;gap:8px;align-items:center;padding:6px 14px;border:1px solid var(--line);background:#fff;border-radius:99px;font-size:13px;font-weight:500;color:var(--mut)}
+.badge b{color:var(--brand)}
+h1{font-size:clamp(34px,6vw,62px);line-height:1.08;letter-spacing:-.035em;font-weight:800;margin:22px auto 16px;max-width:820px}
+h1 span{background:linear-gradient(135deg,var(--brand),var(--brand2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{max-width:620px;margin:auto;color:var(--mut);font-size:18px}
+.cta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin:30px 0 26px}
+.install{max-width:520px;margin:auto;background:var(--code);border-radius:12px;text-align:left;overflow:hidden}
+.tabs{display:flex;gap:2px;padding:8px 8px 0;background:#1e293b}
+.tabs button{background:none;border:0;color:#94a3b8;padding:7px 14px;font:500 13px 'JetBrains Mono',monospace;cursor:pointer;border-radius:8px 8px 0 0}
+.tabs button.on{background:var(--code);color:#fff}
+.cmd{display:flex;justify-content:space-between;align-items:center;padding:16px 18px;font:14px 'JetBrains Mono',monospace;color:#e2e8f0}
+.cmd button,.copy{background:#ffffff14;border:0;color:#cbd5e1;border-radius:8px;padding:6px 10px;cursor:pointer;font:500 12px Inter,sans-serif}
+.cmd button:hover,.copy:hover{background:#ffffff26}
+.stats{display:flex;justify-content:center;gap:44px;flex-wrap:wrap;margin-top:44px}
+.stats div{font-size:13px;color:var(--mut)}.stats strong{display:block;font-size:28px;color:var(--ink);letter-spacing:-.02em}
+section{padding:72px 0}
+.eyebrow{color:var(--brand);font-weight:700;font-size:13px;letter-spacing:.08em;text-transform:uppercase}
+h2{font-size:clamp(26px,4vw,38px);letter-spacing:-.025em;margin:8px 0 10px}
+.lead{color:var(--mut);max-width:640px}
+.feat{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px;margin-top:34px}
+.card{border:1px solid var(--line);border-radius:var(--r);padding:22px;background:#fff}
+.card i{display:grid;place-items:center;width:42px;height:42px;border-radius:11px;background:var(--brandsoft);color:var(--brand);margin-bottom:14px}
+.card h3{font-size:16px;margin-bottom:4px}.card p{font-size:14px;color:var(--mut)}
+#icons{background:var(--soft);border-block:1px solid var(--line)}
+.bar{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin:26px 0 20px;background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:12px}
+.search{flex:1 1 260px;display:flex;align-items:center;gap:10px;padding:0 12px;border:1px solid var(--line);border-radius:10px;background:var(--soft);color:var(--mut)}
+.search input{flex:1;border:0;background:none;padding:11px 0;font:15px Inter,sans-serif;outline:0;color:var(--ink)}
+.ctl{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--mut);font-weight:500}
+.ctl input[type=range]{width:96px;accent-color:var(--brand)}
+.ctl input[type=color]{width:34px;height:34px;border:1px solid var(--line);border-radius:8px;padding:2px;background:#fff;cursor:pointer}
+.count{font-size:13px;color:var(--mut);margin-bottom:12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:10px}
+.ic{display:flex;flex-direction:column;align-items:center;gap:10px;padding:20px 6px 12px;background:#fff;border:1px solid var(--line);border-radius:12px;cursor:pointer;transition:.15s;min-width:0;font-family:inherit}
+.ic:hover{border-color:var(--brand);box-shadow:0 8px 22px rgba(79,70,229,.14);transform:translateY(-2px)}
+.ic svg{color:var(--ink);transition:.15s}.ic:hover svg{color:var(--brand)}
+.ic span{font-size:11.5px;color:var(--mut);max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.empty{text-align:center;padding:50px;color:var(--mut)}
+dialog{border:0;border-radius:18px;padding:0;width:min(560px,94vw);box-shadow:0 30px 80px rgba(15,23,42,.35)}
+dialog::backdrop{background:rgba(15,23,42,.5);backdrop-filter:blur(3px)}
+.dh{display:flex;justify-content:space-between;align-items:center;padding:16px 20px;border-bottom:1px solid var(--line)}
+.dh b{font-size:17px}.x{border:0;background:var(--soft);width:32px;height:32px;border-radius:8px;cursor:pointer;font-size:18px}
+.prev{display:grid;place-items:center;height:170px;background:conic-gradient(#f3f4f9 25%,#fff 0 50%,#f3f4f9 0 75%,#fff 0) 0 0/20px 20px}
+.db{padding:18px 20px}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.row .btn{padding:8px 14px;font-size:13px}
+pre{background:var(--code);color:#e2e8f0;border-radius:10px;padding:14px 16px;font:13px/1.6 'JetBrains Mono',monospace;overflow:auto;position:relative}
+pre .copy{position:absolute;top:8px;right:8px}
+.pk{display:flex;gap:6px;flex-wrap:wrap;margin:26px 0 14px}
+.pk button{padding:8px 14px;border-radius:99px;border:1px solid var(--line);background:#fff;font:500 13px Inter,sans-serif;cursor:pointer;color:var(--mut)}
+.pk button.on{background:var(--brand);color:#fff;border-color:var(--brand)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:30px}
+table{width:100%;border-collapse:collapse;font-size:14px;margin-top:16px;border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+th,td{text-align:left;padding:11px 14px;border-bottom:1px solid var(--line)}th{background:var(--soft);font-size:12px;text-transform:uppercase;letter-spacing:.05em;color:var(--mut)}
+td code,.lead code,.card code{background:var(--brandsoft);color:var(--brand);padding:2px 7px;border-radius:6px;font:13px 'JetBrains Mono',monospace}
+.scroll{overflow-x:auto}
+.people{display:flex;gap:14px;flex-wrap:wrap;margin-top:22px}
+.people .card{flex:1 1 260px}.people small{color:var(--mut)}
+footer{border-top:1px solid var(--line);padding:34px 0;color:var(--mut);font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,30px);background:var(--ink);color:#fff;padding:10px 18px;border-radius:10px;font-size:14px;opacity:0;pointer-events:none;transition:.25s;z-index:99}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+@media(max-width:760px){.links a:not(.btn){display:none}.two{grid-template-columns:1fr}.hero{padding-top:56px}}
+</style>
+</head>
+<body>
+<nav><div class="wrap">
+  <a href="#" class="logo"><img src="https://raw.githubusercontent.com/MotionMind2007/Kivex/main/assets/kivex-logo.png" alt="" onerror="this.style.display='none'">Kivex</a>
+  <div class="links"><a href="#icons">Icons</a><a href="#docs">Docs</a><a href="#packages">Packages</a><a href="#credits">Credits</a>
+  <a class="btn" href="https://github.com/MotionMind2007/Kivex" target="_blank" rel="noopener">GitHub</a></div>
+</div></nav>
+
+<header class="hero"><div class="wrap">
+  <span class="badge"><b>Open source</b> · MIT licensed · Kinetic Vector Exchange</span>
+  <h1>Pixel-perfect icons for <span>every platform</span></h1>
+  <p class="sub">A growing, handcrafted SVG icon ecosystem for Web, Mobile and Desktop. One icon set, eight packages, zero friction.</p>
+  <div class="cta"><a class="btn p" href="#icons">Browse icons →</a><a class="btn" href="#docs">Read the docs</a></div>
+  <div class="install">
+    <div class="tabs" id="itabs"></div>
+    <div class="cmd"><code id="icmd"></code><button id="icopy">Copy</button></div>
+  </div>
+  <div class="stats"><div><strong id="stCount">—</strong>icons</div><div><strong>8</strong>packages</div><div><strong>24px</strong>pixel grid</div><div><strong>MIT</strong>license</div></div>
+</div></header>
+
+<section><div class="wrap">
+  <div class="eyebrow">Why Kivex</div><h2>Built to be simple and stay light</h2>
+  <div class="feat" id="feat"></div>
+</div></section>
+
+<section id="icons"><div class="wrap">
+  <div class="eyebrow">Icon library</div><h2>Find the perfect icon</h2>
+  <p class="lead">Search the full set, tweak size, stroke and color, then copy the SVG or code. The library updates automatically as new icons are published.</p>
+  <div class="bar">
+    <label class="search"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="q" placeholder="Search icons… (e.g. arrow, user, battery)" autocomplete="off"></label>
+    <label class="ctl">Size <input type="range" id="sz" min="16" max="48" value="28"><b id="szv">28</b></label>
+    <label class="ctl">Stroke <input type="range" id="sw" min="0.5" max="3" step="0.25" value="2"><b id="swv">2</b></label>
+    <label class="ctl">Color <input type="color" id="cl" value="#0f172a"></label>
+    <button class="btn" id="rs">Reset</button>
+  </div>
+  <div class="count" id="count">Loading icons…</div>
+  <div class="grid" id="grid"></div>
+</div></section>
+
+<section id="docs"><div class="wrap">
+  <div class="eyebrow">Documentation</div><h2>Get started in a minute</h2>
+  <p class="lead">Kivex icons render as inline SVG using <code>currentColor</code>, so they inherit your text color and scale crisply at any size.</p>
+  <div class="two">
+    <div><h3 style="margin-bottom:10px">1 · Install</h3><pre><button class="copy" data-c="npm install kivex-icons">Copy</button>npm install kivex-icons</pre>
+    <h3 style="margin:22px 0 10px">2 · Use in HTML</h3><pre><button class="copy" id="c2">Copy</button><code id="html1"></code></pre></div>
+    <div><h3 style="margin-bottom:10px">3 · Activate</h3><pre><button class="copy" id="c3">Copy</button><code id="js1"></code></pre>
+    <h3 style="margin:22px 0 10px">Or build icons in JS</h3><pre><button class="copy" id="c4">Copy</button><code id="js2"></code></pre></div>
+  </div>
+  <h3 style="margin-top:44px">Attributes &amp; options</h3>
+  <div class="scroll"><table>
+    <tr><th>HTML attribute</th><th>JS option</th><th>Default</th><th>Description</th></tr>
+    <tr><td><code>data-kivex</code></td><td>—</td><td>required</td><td>Icon name in kebab-case, e.g. <code>arrow-up-right</code></td></tr>
+    <tr><td><code>data-size</code></td><td><code>size</code></td><td>24</td><td>Width and height in pixels</td></tr>
+    <tr><td><code>data-color</code></td><td><code>color</code></td><td>currentColor</td><td>Any CSS color</td></tr>
+    <tr><td><code>data-stroke-width</code></td><td><code>strokeWidth</code></td><td>2</td><td>Line thickness</td></tr>
+    <tr><td><code>class</code> / others</td><td><code>class</code>…</td><td>—</td><td>Extra attributes are passed to the SVG</td></tr>
+  </table></div>
+</div></section>
+
+<section id="packages" style="background:var(--soft);border-block:1px solid var(--line)"><div class="wrap">
+  <div class="eyebrow">Multi-platform</div><h2>One icon set, eight packages</h2>
+  <p class="lead">Pick the package for your stack. Every package ships the same icons.</p>
+  <div class="pk" id="pk"></div>
+  <pre id="pkcode"></pre>
+</div></section>
+
+<section id="credits"><div class="wrap">
+  <div class="eyebrow">Credits</div><h2>Made by the community</h2>
+  <div class="people">
+    <div class="card"><h3>MD SAIFUL ALOM SIAM</h3><small>Creator &amp; maintainer</small><p style="margin-top:8px">Designed and handcrafted the Kivex SVG icon library, the core engine, <code>kivex-levelo</code>, <code>kivex-vue</code>, and the build tooling and docs.</p></div>
+    <div class="card"><h3>JOSEPH NICHOLAS ABURU</h3><small>Contributor</small><p style="margin-top:8px">Authored the initial wrappers for React, Solid, Svelte, React Native and Flutter.</p></div>
+    <div class="card"><h3>Contribute</h3><small>Open to everyone</small><p style="margin-top:8px">Found a missing icon or a bug? Open an issue or send a pull request on GitHub.</p></div>
+  </div>
+</div></section>
+
+<footer><div class="wrap"><div>© 2026 Kivex · Released under the MIT License</div><div><a href="https://github.com/MotionMind2007/Kivex" target="_blank" rel="noopener">GitHub</a> · <a href="https://www.npmjs.com/package/kivex-icons" target="_blank" rel="noopener">npm</a> · <a href="https://pub.dev/packages/kivex_flutter" target="_blank" rel="noopener">pub.dev</a></div></div></footer>
+
+<dialog id="dlg">
+  <div class="dh"><b id="dn"></b><button class="x" id="dx" aria-label="Close">×</button></div>
+  <div class="prev" id="dp"></div>
+  <div class="db">
+    <div class="row"><button class="btn" id="bn">Copy name</button><button class="btn" id="bs">Copy SVG</button><button class="btn p" id="bd">Download SVG</button></div>
+    <pre id="dc"></pre>
+  </div>
+</dialog>
+<div class="toast" id="toast"></div>
+
+<script type="module">
+/* ====== Edit these if your package APIs differ ====== */
+const CDN = 'https://cdn.jsdelivr.net/npm/kivex-icons@latest/dist/index.js';
+const INSTALL = {npm:'npm install kivex-icons',pnpm:'pnpm add kivex-icons',yarn:'yarn add kivex-icons',bun:'bun add kivex-icons'};
+const PACKAGES = {
+ 'JavaScript':{pkg:'kivex-icons',code:`import { getKivexIconString, Home } from 'kivex-icons';\n\ndocument.body.innerHTML = getKivexIconString(Home, { size: 24 });`},
+ 'React':{pkg:'kivex-react',code:`import { Home } from 'kivex-react';\n\n<Home size={24} strokeWidth={2} />`},
+ 'Vue':{pkg:'kivex-vue',code:`import { Home } from 'kivex-vue';\n\n<Home :size="24" />`},
+ 'Svelte':{pkg:'kivex-svelte',code:`import { Home } from 'kivex-svelte';\n\n<Home size={24} />`},
+ 'Solid':{pkg:'kivex-solid',code:`import { Home } from 'kivex-solid';\n\n<Home size={24} />`},
+ 'Levelo':{pkg:'kivex-levelo',code:`import { Home } from 'kivex-levelo';\n\nHome({ size: 24 })`},
+ 'React Native':{pkg:'kivex-react-native',code:`import { Home } from 'kivex-react-native';\n\n<Home size={24} color="#111" />`},
+ 'Flutter':{pkg:'kivex_flutter',code:`import 'package:kivex_flutter/kivex_flutter.dart';\n\n// see pub.dev/packages/kivex_flutter for the widget API`}
+};
+const FEATURES=[['Pixel-perfect','Drawn on a strict 24px grid with consistent stroke and rounded joins.','M4 4h16v16H4zM4 12h16M12 4v16'],['Tiny and fast','Pure SVG, tree-shakable, no runtime dependencies.','M13 2 4 14h7l-1 8 9-12h-7z'],['Fully customizable','Size, color and stroke width on every icon.','M12 3v18M3 12h18M7 7l10 10'],['Multi-platform','Web, React, Vue, Svelte, Solid, React Native and Flutter.','M3 5h18v11H3zM8 20h8M12 16v4'],['Open source','MIT licensed and built in the open by the community.','M12 21s-8-5.2-8-11a4.5 4.5 0 0 1 8-2.7A4.5 4.5 0 0 1 20 10c0 5.800-8 11-8 11z']];
+/* ==================================================== */
+
+const $=s=>document.querySelector(s);
+const toast=m=>{const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>t.classList.remove('on'),1600)};
+const copy=async(t,m='Copied!')=>{try{await navigator.clipboard.writeText(t)}catch{const a=document.createElement('textarea');a.value=t;document.body.append(a);a.select();document.execCommand('copy');a.remove()}toast(m)};
+const kebab=n=>n.replace(/([a-z0-9])([A-Z])/g,'$1-$2').toLowerCase();
+const esc=s=>s.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+
+// features
+$('#feat').innerHTML=FEATURES.map(([t,d,p])=>`<div class="card"><i><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="${p}"/></svg></i><h3>${t}</h3><p>${d}</p></div>`).join('');
+
+// install tabs
+let mgr='npm';
+const setMgr=m=>{mgr=m;$('#icmd').textContent=INSTALL[m];[...$('#itabs').children].forEach(b=>b.classList.toggle('on',b.textContent===m))};
+$('#itabs').innerHTML=Object.keys(INSTALL).map(k=>`<button>${k}</button>`).join('');
+$('#itabs').onclick=e=>e.target.tagName==='BUTTON'&&setMgr(e.target.textContent);
+$('#icopy').onclick=()=>copy(INSTALL[mgr]);setMgr('npm');
+
+// docs snippets
+const H1=`<i data-kivex="home" data-size="32"></i>\n<i data-kivex="arrow-up-right" data-color="#4f46e5"></i>`;
+const J1=`import { replaceKivexIcons } from 'kivex-icons';\n\nreplaceKivexIcons();`;
+const J2=`import { buildKivexIcon, getKivexIconString, Home } from 'kivex-icons';\n\n// returns an SVGElement\ndocument.body.append(buildKivexIcon(Home, { size: 32 }));\n\n// returns an SVG string\nconst svg = getKivexIconString(Home, { color: '#4f46e5' });`;
+$('#html1').textContent=H1;$('#js1').textContent=J1;$('#js2').textContent=J2;
+$('#c2').onclick=()=>copy(H1);$('#c3').onclick=()=>copy(J1);$('#c4').onclick=()=>copy(J2);
+document.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>copy(b.dataset.c));
+
+// packages
+let curPk='JavaScript';
+const drawPk=()=>{const p=PACKAGES[curPk];[...$('#pk').children].forEach(b=>b.classList.toggle('on',b.textContent===curPk));
+ const inst=curPk==='Flutter'?'flutter pub add kivex_flutter':'npm install '+p.pkg;
+ $('#pkcode').innerHTML=`<button class="copy" id="pkc">Copy</button>${esc('# '+inst+'\n\n'+p.code)}`;$('#pkc').onclick=()=>copy(inst+'\n\n'+p.code)};
+$('#pk').innerHTML=Object.keys(PACKAGES).map(k=>`<button>${k}</button>`).join('');
+$('#pk').onclick=e=>{if(e.target.tagName==='BUTTON'){curPk=e.target.textContent;drawPk()}};drawPk();
+
+// icons (loaded live from npm so the site grows with every release)
+let ICONS=[],K=null,cur=null;
+const opts=()=>({size:+$('#sz').value,strokeWidth:+$('#sw').value,color:$('#cl').value});
+try{
+  K=await import(CDN);
+  ICONS=Object.entries(K).filter(([,v])=>v&&Array.isArray(v.children)).map(([n,v])=>({n,v,k:kebab(n)})).sort((a,b)=>a.n.localeCompare(b.n));
+  $('#stCount').textContent=ICONS.length+'+';
+}catch(e){$('#count').textContent='Could not load icons from the CDN. Check your connection and refresh.';console.error(e)}
+
+function render(){
+  const q=$('#q').value.trim().toLowerCase().replace(/\s+/g,'-'),o=opts();
+  const list=q?ICONS.filter(i=>i.k.includes(q)):ICONS;
+  $('#szv').textContent=o.size;$('#swv').textContent=o.strokeWidth;
+  if(K)$('#count').textContent=`${list.length} of ${ICONS.length} icons`;
+  $('#grid').innerHTML=list.length?list.map(i=>`<button class="ic" data-n="${i.n}" title="${i.k}">${K.getKivexIconString(i.v,{size:o.size,strokeWidth:o.strokeWidth,color:o.color==='#0f172a'?undefined:o.color})}<span>${i.k}</span></button>`).join(''):`<div class="empty" style="grid-column:1/-1">No icons match “${esc($('#q').value)}”.</div>`;
+}
+let rt;const rd=()=>{clearTimeout(rt);rt=setTimeout(render,60)};
+['#q','#sz','#sw','#cl'].forEach(s=>$(s).addEventListener('input',rd));
+$('#rs').onclick=()=>{$('#q').value='';$('#sz').value=28;$('#sw').value=2;$('#cl').value='#0f172a';render()};
+if(K)render();
+
+$('#grid').onclick=e=>{
+  const b=e.target.closest('.ic');if(!b)return;
+  cur=ICONS.find(i=>i.n===b.dataset.n);const o=opts();
+  $('#dn').textContent=cur.k;
+  $('#dp').innerHTML=K.getKivexIconString(cur.v,{size:72,strokeWidth:o.strokeWidth,color:o.color});
+  $('#dc').textContent=`<i data-kivex="${cur.k}" data-size="${o.size}"${o.strokeWidth!==2?` data-stroke-width="${o.strokeWidth}"`:''}></i>\n\nimport { ${cur.n} } from 'kivex-icons';`;
+  $('#dlg').showModal();
+};
+const svgStr=()=>K.getKivexIconString(cur.v,opts());
+$('#bn').onclick=()=>copy(cur.k,'Name copied');
+$('#bs').onclick=()=>copy(svgStr(),'SVG copied');
+$('#bd').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([svgStr()],{type:'image/svg+xml'}));a.download=cur.k+'.svg';a.click();URL.revokeObjectURL(a.href);toast('Downloaded '+cur.k+'.svg')};
+$('#dx').onclick=()=>$('#dlg').close();
+$('#dlg').addEventListener('click',e=>{if(e.target===$('#dlg'))$('#dlg').close()});
+</script>
+</body>
+</html>
