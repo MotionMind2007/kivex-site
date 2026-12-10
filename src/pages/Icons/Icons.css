@@ -1,21 +1,30 @@
 .kv-icons-layout {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 20px;
   align-items: start;
+  max-width: 100%;
+}
+
+.kv-icons-main {
+  min-width: 0;
+  max-width: 100%;
 }
 
 @media (min-width: 1024px) {
   .kv-icons-layout.has-inspector {
     grid-template-columns: minmax(0, 1fr) 360px;
+    align-items: start;
   }
 }
 
-/* সার্চ ও কাস্টমাইজেশন টুলবার */
+/* Search and customization toolbar */
 .kv-toolbar {
   display: flex;
   flex-direction: column;
   gap: 12px;
   margin-bottom: 14px;
+  min-width: 0;
 }
 
 @media (min-width: 860px) {
@@ -29,7 +38,9 @@
 .kv-search-box {
   position: relative;
   flex: 1;
+  width: 100%;
   max-width: 380px;
+  min-width: 0;
   display: flex;
   align-items: center;
 }
@@ -44,6 +55,7 @@
 
 .kv-search-input {
   width: 100%;
+  min-width: 0;
   height: 38px;
   padding: 0 34px 0 36px;
   border-radius: 10px;
@@ -75,13 +87,15 @@
   color: var(--tx);
 }
 
-/* কাস্টমাইজেশন কন্ট্রোলস */
+/* Customization controls */
 .kv-controls {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: 8px;
   font-size: 12.5px;
+  min-width: 0;
+  max-width: 100%;
 }
 
 .kv-control-item {
@@ -94,6 +108,8 @@
   border: 1px solid var(--ln);
   background: var(--c);
   user-select: none;
+  min-width: 0;
+  max-width: 100%;
 }
 
 .kv-control-item .mu {
@@ -107,11 +123,12 @@
   color: var(--tx);
 }
 
-/* যতটুকু অংশ সিলেক্ট করা, ততটুকু --ac কালারে ভরা স্লাইডার */
+/* Filled slider track up to selected percentage */
 .kv-range {
   -webkit-appearance: none;
   appearance: none;
   width: 78px;
+  max-width: 22vw;
   height: 5px;
   border-radius: 999px;
   background: linear-gradient(
@@ -154,7 +171,7 @@
   cursor: pointer;
 }
 
-/* কালার পিকার */
+/* Color picker */
 .kv-color-input {
   -webkit-appearance: none;
   appearance: none;
@@ -166,6 +183,7 @@
   background: transparent;
   cursor: pointer;
   overflow: hidden;
+  flex-shrink: 0;
 }
 
 .kv-color-input::-webkit-color-swatch-wrapper {
@@ -182,12 +200,14 @@
   border-radius: 5px;
 }
 
-/* ক্যাটাগরি ট্যাব */
+/* Category tabs */
 .kv-cats {
   display: flex;
   flex-wrap: wrap;
   gap: 7px;
   margin-bottom: 16px;
+  min-width: 0;
+  max-width: 100%;
 }
 
 .kv-inspector .kv-cats {
@@ -217,16 +237,24 @@
   border-color: var(--tx);
 }
 
-/* কম্প্যাক্ট আইকন গ্রিড */
+/* Compact icon grid */
 .kv-icon-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(64px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(60px, 1fr));
   gap: 8px;
+  min-width: 0;
+}
+
+@media (min-width: 640px) {
+  .kv-icon-grid {
+    grid-template-columns: repeat(auto-fill, minmax(64px, 1fr));
+  }
 }
 
 .kv-icon-tile {
   position: relative;
   aspect-ratio: 1 / 1;
+  min-width: 0;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -267,7 +295,7 @@
   display: block;
 }
 
-/* অ্যাপ থিমের মতো ফ্লোটিং হোভার বক্স */
+/* Floating hover tooltip badge */
 .kv-hover-badge {
   position: absolute;
   left: 50%;
@@ -305,7 +333,7 @@
   transform: translateX(-50%) translateY(0);
 }
 
-/* এম্পটি স্টেট */
+/* Empty state */
 .kv-empty-state {
   border: 1px dashed var(--ln);
   border-radius: 14px;
@@ -314,17 +342,60 @@
   background: var(--c);
 }
 
-/* ডানপাশের ইনস্পেক্টর প্যানেল */
+/* Mobile full-screen right-to-left modal view (< 1024px) */
 .kv-inspector {
-  position: sticky;
-  top: 84px;
-  border: 1px solid var(--ln);
-  border-radius: 16px;
-  background: var(--c);
-  padding: 18px;
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 70;
+  width: 100%;
+  max-width: 100%;
+  height: 100dvh;
+  max-height: 100dvh;
+  overflow-y: auto;
+  overflow-x: hidden;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior: contain;
+  border: none;
+  border-radius: 0;
+  background: var(--bg);
+  padding: 16px 14px calc(24px + env(safe-area-inset-bottom, 0px));
   display: flex;
   flex-direction: column;
   gap: 16px;
+  animation: kvInspectorSlideInRtl 0.28s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.kv-inspector > * {
+  min-width: 0;
+  max-width: 100%;
+}
+
+/* Desktop right sidebar sticky inspector (>= 1024px) */
+@media (min-width: 1024px) {
+  .kv-inspector {
+    position: sticky;
+    top: 84px;
+    right: auto;
+    bottom: auto;
+    left: auto;
+    z-index: 10;
+    align-self: start;
+    width: 360px;
+    max-width: 100%;
+    height: auto;
+    max-height: calc(100dvh - 104px);
+    overflow-y: auto;
+    overflow-x: hidden;
+    overscroll-behavior: contain;
+    border: 1px solid var(--ln);
+    border-radius: 16px;
+    background: var(--c);
+    padding: 18px;
+    animation: none;
+  }
 }
 
 .kv-inspector-head {
@@ -332,6 +403,55 @@
   align-items: center;
   justify-content: space-between;
   gap: 12px;
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  padding: 4px 0 10px;
+  background: var(--bg);
+  border-bottom: 1px solid var(--ln);
+  min-width: 0;
+}
+
+@media (min-width: 1024px) {
+  .kv-inspector-head {
+    position: static;
+    padding: 0;
+    background: transparent;
+    border-bottom: none;
+  }
+}
+
+.kv-inspector-title-wrap {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.kv-inspector-meta {
+  min-width: 0;
+}
+
+.kv-mobile-back-btn {
+  width: 34px;
+  height: 34px;
+  border-radius: 9px;
+  border: 1px solid var(--ln);
+  background: var(--c);
+  color: var(--tx);
+  display: inline-grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.kv-mobile-back-btn:hover {
+  background: var(--s);
+}
+
+@media (min-width: 1024px) {
+  .kv-mobile-back-btn {
+    display: none;
+  }
 }
 
 .kv-inspector-title {
@@ -339,6 +459,9 @@
   font-size: 16px;
   font-weight: 600;
   color: var(--tx);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .kv-inspector-cat {
@@ -349,24 +472,36 @@
 }
 
 .kv-close-btn {
-  width: 30px;
-  height: 30px;
-  border-radius: 8px;
+  width: 34px;
+  height: 34px;
+  border-radius: 9px;
   border: 1px solid var(--ln);
-  background: var(--s);
+  background: var(--c);
   display: grid;
   place-items: center;
   color: var(--mu);
+  flex-shrink: 0;
+}
+
+@media (min-width: 1024px) {
+  .kv-close-btn {
+    width: 30px;
+    height: 30px;
+    border-radius: 8px;
+    background: var(--s);
+  }
 }
 
 .kv-close-btn:hover {
   color: var(--tx);
-  background: var(--bg);
+  background: var(--s);
 }
 
-/* ২৪x২৪ পিক্সেল গ্রিড বক্স */
+/* 24x24 pixel grid stage */
 .kv-pixel-stage {
+  min-height: 156px;
   height: 156px;
+  flex-shrink: 0;
   border-radius: 12px;
   border: 1px solid var(--ln);
   background-color: var(--s);
@@ -378,7 +513,7 @@
   place-items: center;
 }
 
-/* নির্বাচিত ফ্রেমওয়ার্ক অনুযায়ী আইকনের নাম ও কপি বাটন */
+/* Selected framework icon name and copy button */
 .kv-fw-name-bar {
   display: flex;
   align-items: center;
@@ -387,7 +522,15 @@
   padding: 8px 12px;
   border-radius: 10px;
   border: 1px solid var(--ln);
-  background: var(--s);
+  background: var(--c);
+  flex-shrink: 0;
+  min-width: 0;
+}
+
+@media (min-width: 1024px) {
+  .kv-fw-name-bar {
+    background: var(--s);
+  }
 }
 
 .kv-fw-name-text {
@@ -397,6 +540,7 @@
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
+  min-width: 0;
 }
 
 .kv-fw-copy-btn {
@@ -404,7 +548,7 @@
   padding: 0 10px;
   border-radius: 7px;
   border: 1px solid var(--ln);
-  background: var(--c);
+  background: var(--s);
   color: var(--tx);
   font-size: 11.5px;
   font-weight: 500;
@@ -413,6 +557,12 @@
   gap: 5px;
   flex-shrink: 0;
   transition: background-color 0.14s ease, border-color 0.14s ease;
+}
+
+@media (min-width: 1024px) {
+  .kv-fw-copy-btn {
+    background: var(--c);
+  }
 }
 
 .kv-fw-copy-btn:hover {
@@ -424,10 +574,42 @@
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 8px;
+  flex-shrink: 0;
+  min-width: 0;
 }
 
 .kv-inspector-codes {
   display: flex;
   flex-direction: column;
   gap: 10px;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.kv-inspector-codes > * {
+  min-width: 0;
+  max-width: 100%;
+}
+
+.kv-inspector-codes pre,
+.kv-inspector-codes code {
+  max-width: 100%;
+  overflow-x: auto;
+}
+
+@keyframes kvInspectorSlideInRtl {
+  from {
+    opacity: 0.65;
+    transform: translateX(100%);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .kv-inspector {
+    animation: none !important;
+  }
 }

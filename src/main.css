@@ -42,6 +42,8 @@
 html {
   scroll-padding-top: calc(env(safe-area-inset-top, 0px) + 80px);
   scroll-behavior: smooth;
+  overflow-x: clip;
+  max-width: 100%;
 }
 
 body {
@@ -51,6 +53,8 @@ body {
   font-family: 'Inter', system-ui, -apple-system, sans-serif;
   -webkit-font-smoothing: antialiased;
   letter-spacing: -0.01em;
+  overflow-x: clip;
+  max-width: 100%;
 }
 
 body::before {
@@ -91,7 +95,7 @@ code, pre, .mono {
   color: var(--ac);
 }
 
-/* কমন বাটন স্টাইল */
+/* Common button style */
 .kv-btn {
   display: inline-flex;
   align-items: center;
@@ -126,13 +130,20 @@ code, pre, .mono {
 .kv-main {
   max-width: 1280px;
   margin: 0 auto;
-  padding: 32px 16px;
+  padding: 20px 14px;
   min-height: 70vh;
+  min-width: 0;
+}
+
+@media (min-width: 768px) {
+  .kv-main {
+    padding: 32px 16px;
+  }
 }
 
 body[data-p="icons"] .kv-main {
   max-width: 1760px;
-  padding: 16px 20px;
+  padding: 14px;
 }
 
 @media (min-width: 1024px) {

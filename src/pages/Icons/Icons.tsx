@@ -1,4 +1,4 @@
-import { Copy, Download, Search, X } from 'kivex-levelo';
+import { ArrowLeft, Copy, Download, Search, X } from 'kivex-levelo';
 import { mount, state, head } from 'levelojs';
 import { CodeBlock } from '../../components/CodeBlock/CodeBlock';
 import { FRAMEWORKS } from '../../data/frameworks';
@@ -158,7 +158,7 @@ export function Icons(props: IconsPageProps = {}) {
 
   return (
     <div class={`kv-icons-layout ${activeName() ? 'has-inspector' : ''}`}>
-      <div>
+      <div class="kv-icons-main">
         <div class="kv-toolbar">
           <div class="kv-search-box">
             <span class="kv-search-icon">
@@ -276,13 +276,23 @@ export function Icons(props: IconsPageProps = {}) {
       </div>
 
       {activeName() && (
-        <aside class="kv-inspector">
+        <aside class="kv-inspector" aria-label={`Icon details for ${activeName()}`}>
           <div class="kv-inspector-head">
-            <div>
-              <h2 class="kv-inspector-title mono">{activeName()}</h2>
-              <div class="kv-inspector-cat">
-                {activeEntry()?.category || 'icon'}
-                {activeEntry()?.version ? ` · v${activeEntry()?.version}` : ''}
+            <div class="kv-inspector-title-wrap">
+              <button
+                type="button"
+                class="kv-mobile-back-btn"
+                aria-label="Back to icons"
+                onClick={() => setSelectedIcon('')}
+              >
+                <ArrowLeft size={16} strokeWidth={2} />
+              </button>
+              <div class="kv-inspector-meta">
+                <h2 class="kv-inspector-title mono">{activeName()}</h2>
+                <div class="kv-inspector-cat">
+                  {activeEntry()?.category || 'icon'}
+                  {activeEntry()?.version ? ` · v${activeEntry()?.version}` : ''}
+                </div>
               </div>
             </div>
             <button
